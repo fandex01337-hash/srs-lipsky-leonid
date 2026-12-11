@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СРС Липский Леонид</title>
+<meta name="claude:search" content="Учебный сайт самостоятельной работы студента по VBA в Excel: каждая вкладка — отдельная тема с теорией, кодом макросов, результатом и контрольными вопросами. Оформлен как рабочая книга Excel: зелёная шапка, строка формул и ярлыки листов внизу экрана. Есть слайды, эссе и практические работы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study work, calm and exact
+   IDEA an Excel workbook: every topic is a worksheet, the sheet tabs at the bottom switch topics
+   PICTURE the contents sheet drawn as a real spreadsheet grid with column letters and row numbers
+   COLOUR white ground, Excel green #107c41 fields, grid grey, conditional-format pink/red as the accent
+   TYPE IBM Plex Sans for text and headings, IBM Plex Mono for code and cells
+   LAYOUT green title band, formula bar, sheet; laptop: sheet + properties side by side; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111813);--ink:light-dark(#1c1f1d,#e6ece8);--mut:light-dark(#59615c,#9fb0a6);--g:light-dark(#107c41,#45c27f);--gd:light-dark(#0c5f32,#0b3a20);--grid:light-dark(#dfe3e0,#29352d);--head:light-dark(#f2f4f3,#19221c);--sel:light-dark(#e6f3eb,#173022);--bad:light-dark(#ffc7ce,#5a1f26);--badt:light-dark(#9c0006,#ffb3bc);--ok:light-dark(#c6efce,#1d4a2a);--okt:light-dark(#006100,#a6e8b4);--code:light-dark(#f7f8f7,#161e18)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--g)}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{background:var(--gd);color:#fff;padding-top:14px;padding-bottom:22px}
+.app{display:flex;gap:10px;align-items:center;font-size:13px;opacity:.85;flex-wrap:wrap}
+.app b{background:#fff;color:#0c5f32;border-radius:3px;padding:0 6px;font-weight:700}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 8px;text-wrap:balance;font-weight:700}
+header p{margin:0;max-width:62ch;font-size:16px;color:#d9f0e2}
+.fbar{display:flex;align-items:stretch;border-bottom:1px solid var(--grid);background:var(--bg);font:14px/1.4 "IBM Plex Mono",monospace}
+.fbar>*{padding:9px 12px;border-right:1px solid var(--grid)}
+#namebox{width:96px;flex:none;color:var(--mut)}
+.fx{flex:none;font-style:italic;color:var(--mut)}
+#fx{border:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding-top:clamp(24px,3vw,44px);padding-bottom:110px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;margin:34px 0 10px}
+h4{font-size:17px;margin:20px 0 6px}
+p,li{max-width:72ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:3px;background:var(--sel);color:var(--g);border:1px solid color-mix(in srgb,var(--g) 35%,transparent)}
+.chip.gray{background:var(--head);color:var(--mut);border-color:var(--grid)}
+.two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.box{border:1px solid var(--grid);background:var(--head);padding:16px 18px;border-radius:2px}
+.box h4{margin-top:0}
+.goal{border:2px solid var(--g);background:var(--sel);padding:16px 18px;margin:0 0 8px}
+.goal b{color:var(--g)}
+ol.steps{padding-left:22px}
+ol.steps li{margin:4px 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:15px;width:100%}
+th,td{border:1px solid var(--grid);padding:6px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--head);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.xl{font-family:"IBM Plex Mono",monospace;font-size:14px;width:auto;min-width:100%}
+table.xl .cl,table.xl .rn{background:var(--head);color:var(--mut);font-weight:400;text-align:center;font-size:12px;padding:3px 8px}
+table.xl .rn{width:38px}
+table.xl tbody tr:first-child td,table.xl tbody tr:first-child th:not(.rn){font-weight:600;background:var(--sel)}
+td.bad{background:var(--bad);color:var(--badt)}
+td.ok{background:var(--ok);color:var(--okt)}
+.code{margin:14px 0 18px;border:1px solid var(--grid);border-radius:2px;background:var(--code)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--grid);font-size:13px;color:var(--mut)}
+.ch button,.dctl button,.pn button{font:600 14px "IBM Plex Sans",sans-serif;min-height:40px;padding:0 14px;border:1px solid var(--grid);background:var(--bg);color:var(--ink);border-radius:2px;cursor:pointer}
+.ch button:hover,.dctl button:hover,.pn button:hover{border-color:var(--g);color:var(--g)}
+button:focus-visible,a:focus-visible,.deck:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.55 "IBM Plex Mono",monospace;tab-size:4}
+.k{color:light-dark(#0000a8,#7fb2ff)}
+.c{color:light-dark(#2f7d32,#7ccf86)}
+.s{color:light-dark(#a31515,#f0a07c)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--head);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+.deck{border:1px solid var(--grid);margin:6px 0 10px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;min-height:clamp(300px,36vw,400px);padding:clamp(20px,3.4vw,44px);padding-left:clamp(28px,4.5vw,64px);border-left:14px solid var(--g);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.slide h4{font-size:clamp(22px,3vw,32px);line-height:1.12;margin:0 0 6px;letter-spacing:-.01em}
+.slide ul{margin:0;padding-left:20px}
+.slide li{margin:4px 0}
+.slide .big{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:0}
+.slide small{color:var(--mut);font-size:14px}
+.tree{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.tree div{border:1px solid var(--grid);padding:8px 12px;background:var(--head);font-size:15px}
+.tree .top{border:2px solid var(--g);background:var(--sel);font-weight:600;flex-basis:100%}
+.dctl{display:flex;justify-content:space-between;align-items:center;padding:8px;border-top:1px solid var(--grid);background:var(--head)}
+.cnt{font:14px "IBM Plex Mono",monospace;color:var(--mut)}
+.home{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.sheet a{text-decoration:none;color:var(--ink);display:block}
+.sheet tr:hover td a{color:var(--g)}
+.props dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
+.props dt{color:var(--mut)}
+.props dd{margin:0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border:1px solid var(--grid);margin:10px 0}
+.flow div{padding:12px 14px;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid)}
+.flow b{display:block;color:var(--g)}
+.essay{max-width:70ch;font-size:17px}
+.essay p{text-indent:1.6em;margin:0 0 12px}
+.essay .lead{text-indent:0;font-size:19px;color:var(--mut)}
+.q li{margin:5px 0}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:18px;border-top:1px solid var(--grid);flex-wrap:wrap}
+nav.sheets{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:stretch;background:light-dark(#eef1ef,#172019);border-top:1px solid var(--grid);font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.arrows{display:flex;flex:none;border-right:1px solid var(--grid)}
+.arrows button{width:44px;min-height:44px;border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer}
+.arrows button:hover{color:var(--g)}
+#sheets{display:flex;overflow-x:auto;scrollbar-width:thin}
+#sheets a{flex:none;display:flex;align-items:center;padding:0 16px;min-height:44px;color:var(--mut);text-decoration:none;border-right:1px solid var(--grid);white-space:nowrap}
+#sheets a:hover{color:var(--ink);background:var(--bg)}
+#sheets a.on{background:var(--bg);color:var(--g);font-weight:700;box-shadow:inset 0 -3px 0 var(--g)}
+.src li{margin:4px 0}
+@media(max-width:860px){.two,.home{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 6px}#namebox{width:70px}.fx{display:none}.slide{border-left-width:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top band">
+<div class="wrap">
+<div class="app"><b>X</b><span>Липский_Л_СРС.xlsm — Excel</span><span>·</span><span>ЖПВК, 2026–2027 учебный год</span></div>
+<h1>Липский Леонид Александрович</h1>
+<p>Самостоятельная работа студента по ПМ 01 «Проектирование программного обеспечения», группа 2 ПВТ 25-2. Каждый лист — отдельная тема.</p>
+</div>
+</header>
+<div class="fbar" role="status"><span id="namebox">Лист1</span><span class="fx">fx</span><span id="fx">Содержание</span></div>
+
+<main class="band"><div class="wrap">
+
+<!-- ============ СОДЕРЖАНИЕ ============ -->
+<section class="tab" id="home" data-short="Содержание" data-title="Содержание книги">
+<h2>Содержание книги</h2>
+<div class="home">
+<div class="scroll sheet">
+<table class="xl">
+<tr><th>№</th><th>Тема СРС</th></tr>
+<tr><td class="n">1</td><td><a href="#t1">Структура проекта VBA</a></td></tr>
+<tr><td class="n">2</td><td><a href="#t2">Отличие макросов от встроенных функций Excel</a></td></tr>
+<tr><td class="n">3</td><td><a href="#t3">Задачи и цели в проектировании кода</a></td></tr>
+<tr><td class="n">4</td><td><a href="#t4">Постановка цели для автоматизации отчёта</a></td></tr>
+<tr><td class="n">5</td><td><a href="#t5">Документирование цели и задач проекта</a></td></tr>
+<tr><td class="n">6</td><td><a href="#t6">Абсолютная и относительная адресация ячеек при выполнении макросов</a></td></tr>
+<tr><td class="n">7</td><td><a href="#t7">Постановка задач автоматизации средствами VBA</a></td></tr>
+<tr><td class="n">8</td><td><a href="#t8">Автоматизация сортировки, фильтрации и формирования отчётов</a></td></tr>
+<tr><td class="n">9</td><td><a href="#t9">Тестирование и анализ результатов выполнения макросов</a></td></tr>
+<tr><td class="n">10</td><td><a href="#t10">Основные типы данных языка VBA</a></td></tr>
+<tr><td class="n">11</td><td><a href="#t11">Структура проекта VBA</a></td></tr>
+<tr><td class="n">12</td><td><a href="#t12">Отличие макросов от встроенных функций Excel</a></td></tr>
+<tr><td class="n">13</td><td><a href="#t13">Задачи и цели в проектировании кода</a></td></tr>
+<tr><td class="n">14</td><td><a href="#t14">Постановка цели для автоматизации отчёта</a></td></tr>
+<tr><td class="n">15</td><td><a href="#t15">Время жизни и область действия переменных в VBA</a></td></tr>
+<tr><td class="n">16</td><td><a href="#t16">Организация хранения и обработки данных средствами VBA</a></td></tr>
+<tr><td class="n">17</td><td><a href="#t17">Оператор присваивания и работа с выражениями в VBA</a></td></tr>
+<tr><td class="n">18</td><td><a href="#t18">Организация множественного выбора с помощью Select Case</a></td></tr>
+<tr><td class="n">19</td><td><a href="#t19">Управление выполнением и досрочное завершение циклов в VBA</a></td></tr>
+<tr><td class="n">20</td><td><a href="#t20">Разработка алгоритмов решения задач с повторяющимися действиями</a></td></tr>
+<tr><td class="n">21</td><td><a href="#t21">Формирование требований к разработке циклических алгоритмов</a></td></tr>
+<tr><td class="n">22</td><td><a href="#t22">Управление средой Excel: программная работа с объектом Application</a></td></tr>
+<tr><td class="n">23</td><td><a href="#t23">Объект Worksheet: управление рабочими листами Excel</a></td></tr>
+<tr><td class="n">24</td><td><a href="#t24">Программная обработка ячеек и диапазонов средствами VBA</a></td></tr>
+</table>
+</div>
+<aside class="box props">
+<h4>Свойства книги</h4>
+<dl>
+<dt>Студент</dt><dd>Липский Леонид Александрович</dd>
+<dt>Группа</dt><dd>2 ПВТ 25-2, 2 курс</dd>
+<dt>Колледж</dt><dd>ГККП «Жамбылский политехнический высший колледж»</dd>
+<dt>Специальность</dt><dd>06130100 «Программное обеспечение»</dd>
+<dt>Квалификация</dt><dd>4S06130103 «Разработчик программного обеспечения»</dd>
+<dt>Модуль</dt><dd>ПМ 01 Проектирование программного обеспечения</dd>
+<dt>РО 1.4</dt><dd>Осуществлять постановку цели и задачи и вырабатывать требования к ПО</dd>
+<dt>Преподаватель</dt><dd>Иманалиева А.С.</dd>
+</dl>
+</aside>
+</div>
+
+<h3>Как устроена каждая тема</h3>
+<div class="flow">
+<div><b>Цель</b>что должно получиться</div>
+<div><b>Теория</b>понятия и синтаксис</div>
+<div><b>Практика</b>код макроса VBA</div>
+<div><b>Результат</b>как выглядит лист</div>
+<div><b>Вывод</b>что усвоено</div>
+<div><b>Вопросы</b>для самопроверки</div>
+</div>
+
+<h3>Сквозной пример: лист «Склад»</h3>
+<p>Все макросы в работе обрабатывают одну и ту же таблицу складского учёта канцтоваров. Так видно, как отдельные темы складываются в одну программу. Данные учебные.</p>
+<div class="scroll">
+<table class="xl">
+<tr><th>Код</th><th>Наименование</th><th>Категория</th><th>Количество</th><th>Цена, ₸</th><th>Сумма, ₸</th></tr>
+<tr><td class="n">1001</td><td>Бумага А4</td><td>Бумага</td><td class="n">45</td><td class="n">2 500</td><td class="n">112 500</td></tr>
+<tr><td class="n">1002</td><td>Ручка синяя</td><td>Письменные</td><td class="n">8</td><td class="n">150</td><td class="n">1 200</td></tr>
+<tr><td class="n">1003</td><td>Степлер</td><td>Офис</td><td class="n">12</td><td class="n">1 800</td><td class="n">21 600</td></tr>
+<tr><td class="n">1004</td><td>Скрепки 28 мм</td><td>Офис</td><td class="n">6</td><td class="n">300</td><td class="n">1 800</td></tr>
+<tr><td class="n">1005</td><td>Тетрадь 48 л</td><td>Бумага</td><td class="n">30</td><td class="n">400</td><td class="n">12 000</td></tr>
+</table>
+</div>
+
+<h3>Источники</h3>
+<ol class="src">
+<li>Уокенбах Дж. Excel 2019: профессиональное программирование на VBA. — М.: Диалектика.</li>
+<li>Гарнаев А.Ю. Самоучитель VBA. — СПб.: БХВ-Петербург.</li>
+<li>Слепцова Л.Д. Программирование на VBA в Microsoft Office 2010. — М.: Диалектика.</li>
+<li>Справочник по VBA для Excel — Microsoft Learn: <a href="https://learn.microsoft.com/ru-ru/office/vba/api/overview/excel">learn.microsoft.com/ru-ru/office/vba/api/overview/excel</a></li>
+</ol>
+</section>
+
+<!-- ============ ТЕМА 1 ============ -->
+<section class="tab" id="t1" data-short="Структура" data-title="Структура проекта VBA" hidden>
+<h2>Структура проекта VBA</h2>
+<div class="meta"><span class="chip">Слайд</span><span class="chip gray">Тема 1</span></div>
+<h3>Слайды</h3>
+<div class="deck" tabindex="0" aria-label="Слайды, листайте стрелками">
+<div class="track">
+<div class="slide"><small>2 ПВТ 25-2 · Липский Л.А.</small><p class="big">Структура проекта VBA</p><p>Где в книге «Склад» живёт код и как его найти.</p></div>
+<div class="slide"><h4>Проект хранится внутри книги</h4><ul><li>У каждой открытой книги есть свой проект <code>VBAProject (Имя.xlsm)</code>.</li><li>Редактор открывается клавишами <code>Alt + F11</code>, окно проекта — <code>Ctrl + R</code>, окно свойств — <code>F4</code>.</li><li>Книгу с макросами сохраняют в формате .xlsm, иначе код пропадёт.</li></ul></div>
+<div class="slide"><h4>Microsoft Excel Objects</h4><ul><li><b>ЭтаКнига</b> — события всей книги: открытие, сохранение, закрытие.</li><li><b>Лист1 (Склад)</b> — события листа: изменение ячейки, выделение, активация.</li><li>Эти модули создаются сами и удаляются только вместе с листом или книгой.</li></ul></div>
+<div class="slide"><h4>Модули, формы, классы</h4><div class="tree"><div class="top">Insert — что можно добавить в проект</div><div><b>Module</b> — общие процедуры и функции</div><div><b>UserForm</b> — своё окно ввода</div><div><b>Class Module</b> — свой объект со свойствами</div></div><small>Каждому компоненту дают имя с префиксом: modStock, frmReceipt, clsItem.</small></div>
+<div class="slide"><h4>Из чего состоит модуль</h4><ul><li><b>Раздел объявлений</b> — вверху, до первой процедуры: <code>Option Explicit</code>, константы <code>Const MIN_QTY = 10</code>, переменные модуля.</li><li><b>Процедуры</b>: <code>Sub</code> выполняет действия, <code>Function</code> возвращает значение.</li><li><code>Private</code> скрывает процедуру из списка макросов <code>Alt + F8</code>.</li></ul></div>
+<div class="slide"><h4>Итог: проект «Склад»</h4><div class="tree"><div class="top">VBAProject (Липский_Л_СРС.xlsm)</div><div>ЭтаКнига — дата сохранения</div><div>Лист1 (Склад) — подсказка в строке состояния</div><div>modStock — расчёты</div><div>frmReceipt — приход товара</div><div>clsItem — объект «товар»</div></div></div>
+</div>
+<div class="dctl"><button class="pv" type="button">← Назад</button><span class="cnt">1 / 6</span><button class="nx" type="button">Вперёд →</button></div>
+</div>
+<h3>Конспект</h3>
+<div class="scroll"><table>
+<thead><tr><th>Компонент</th><th>Как появляется</th><th>Что в нём пишут</th><th>Файл при экспорте</th></tr></thead>
+<tr><td>ЭтаКнига</td><td>есть всегда</td><td>обработчики событий книги</td><td>.cls</td></tr>
+<tr><td>Модуль листа</td><td>есть у каждого листа</td><td>обработчики событий листа</td><td>.cls</td></tr>
+<tr><td>Стандартный модуль</td><td>Insert → Module</td><td>макросы, функции, Public-переменные</td><td>.bas</td></tr>
+<tr><td>Форма</td><td>Insert → UserForm</td><td>окно и код его кнопок</td><td>.frm + .frx</td></tr>
+<tr><td>Модуль класса</td><td>Insert → Class Module</td><td>описание своего объекта</td><td>.cls</td></tr>
+</table></div>
+<p>Как этот проект собирается на практике, показано на листе «Структура VBA» (тема 11).</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Почему книгу с макросами нельзя сохранить в формате .xlsx?</li><li>Какие компоненты есть в проекте всегда, а какие добавляет программист?</li><li>Что пишут в разделе объявлений модуля?</li><li>Зачем компонентам дают имена с префиксами?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 2 ============ -->
+<section class="tab" id="t2" data-short="Макрос и функция" data-title="Отличие макросов от встроенных функций Excel" hidden>
+<h2>Отличие макросов от встроенных функций Excel</h2>
+<div class="meta"><span class="chip">Слайд</span><span class="chip gray">Тема 2</span></div>
+<h3>Слайды</h3>
+<div class="deck" tabindex="0" aria-label="Слайды, листайте стрелками">
+<div class="track">
+<div class="slide"><small>2 ПВТ 25-2 · Липский Л.А.</small><p class="big">Макрос или встроенная функция?</p><p>Два способа заставить Excel работать за нас.</p></div>
+<div class="slide"><h4>Встроенная функция</h4><ul><li>Записывается в ячейку: <code>=СУММ()</code>, <code>=ЕСЛИ()</code>, <code>=СУММЕСЛИ()</code>, <code>=ВПР()</code>.</li><li>Возвращает одно значение в свою ячейку и пересчитывается сама при изменении данных.</li><li>Не может покрасить ячейку, создать лист или изменить другую ячейку.</li></ul></div>
+<div class="slide"><h4>Макрос</h4><ul><li>Программа на VBA: последовательность действий над книгой.</li><li>Может форматировать, копировать, создавать листы, перебирать строки, спрашивать пользователя.</li><li>Запускается вручную, кнопкой или событием; результат <code>Ctrl + Z</code> не отменяет.</li></ul></div>
+<div class="slide"><h4>Пример на листе «Склад»</h4><ul><li>Стоимость бумаги — формулой: <code>=СУММЕСЛИ(C2:C6;"Бумага";F2:F6)</code> → 124 500.</li><li>Закрасить остатки меньше 10 и собрать их на лист «Заказ» — только макросом.</li></ul><small>Формула отвечает на вопрос «сколько?», макрос выполняет работу «сделай».</small></div>
+<div class="slide"><h4>Посередине — функция пользователя</h4><ul><li>Пишется в модуле как <code>Function</code>, а вызывается в ячейке как встроенная: <code>=StockTotal(D2:D6;E2:E6)</code>.</li><li>Добавляет в Excel недостающие расчёты.</li><li>Ограничения как у встроенной: возвращает значение и не меняет лист.</li></ul></div>
+<div class="slide"><h4>Что выбрать</h4><ul><li>Нужен результат расчёта, который обновляется сам, — формула.</li><li>Расчёта нет среди встроенных — функция пользователя.</li><li>Нужны действия: форматирование, листы, отчёты, перебор — макрос.</li></ul><p class="big" style="font-size:clamp(22px,3vw,30px)">Считать — формулой, делать — макросом.</p></div>
+</div>
+<div class="dctl"><button class="pv" type="button">← Назад</button><span class="cnt">1 / 6</span><button class="nx" type="button">Вперёд →</button></div>
+</div>
+<h3>Сравнение</h3>
+<div class="scroll"><table>
+<thead><tr><th>Признак</th><th>Встроенная функция</th><th>Макрос</th></tr></thead>
+<tr><td>Где находится</td><td>в формуле ячейки</td><td>в модуле VBA</td></tr>
+<tr><td>Результат</td><td>значение в одной ячейке</td><td>любые изменения книги</td></tr>
+<tr><td>Пересчёт</td><td>автоматически</td><td>только при запуске</td></tr>
+<tr><td>Отмена Ctrl + Z</td><td>да</td><td>нет</td></tr>
+<tr><td>Нужен файл .xlsm</td><td>нет</td><td>да</td></tr>
+<tr><td>Безопасность</td><td>работает всегда</td><td>макросы можно отключить в настройках</td></tr>
+</table></div>
+<p>Код функции пользователя и опыт со сравнением трёх способов — на листе «Функции VBA» (тема 12).</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Почему функция не может закрасить ячейку, а макрос может?</li><li>Что произойдёт с результатом макроса, если после запуска изменить данные?</li><li>Что такое функция пользователя и как её вызвать на листе?</li><li>Приведите по одному примеру задачи для формулы и для макроса.</li></ol>
+</section>
+
+<!-- ============ ТЕМА 3 ============ -->
+<section class="tab" id="t3" data-short="Цели кода" data-title="Задачи и цели в проектировании кода" hidden>
+<h2>Задачи и цели в проектировании кода</h2>
+<div class="meta"><span class="chip">Слайд</span><span class="chip gray">Тема 3</span></div>
+
+<h3>Слайды</h3>
+<div class="deck" tabindex="0" aria-label="Слайды, листайте стрелками">
+<div class="track">
+<div class="slide"><small>2 ПВТ 25-2 · Липский Л.А.</small><p class="big">Задачи и цели в проектировании кода</p><p>Как из желания «чтобы Excel считал сам» получить работающий макрос.</p></div>
+<div class="slide"><h4>Цель и задача — не одно и то же</h4><ul><li><b>Цель</b> — конечный результат: что должно получиться.</li><li><b>Задача</b> — конкретный шаг, который приближает к цели: что нужно сделать.</li><li>Цель одна, задач несколько. Каждая задача проверяется отдельно.</li></ul><small>Пример: цель — «видеть стоимость остатков склада»; задачи — найти последнюю строку, посчитать суммы, вывести итог.</small></div>
+<div class="slide"><h4>Хорошая цель измерима</h4><ul><li>Конкретная: что именно делает программа.</li><li>Измеримая: время, количество строк, точность.</li><li>Достижимая средствами Excel и VBA.</li><li>Значимая для пользователя.</li><li>Ограниченная по сроку разработки.</li></ul><small>«Макрос считает стоимость 500 позиций склада быстрее чем за 2 секунды» — это цель. «Улучшить таблицу» — нет.</small></div>
+<div class="slide"><h4>Декомпозиция: цель → задачи → процедуры</h4><div class="tree"><div class="top">Цель: остатки склада посчитаны и проблемные позиции видны</div><div>Найти границы данных → <code>lastRow</code></div><div>Посчитать суммы → <code>CalcSums</code></div><div>Отметить остаток &lt; 10 → <code>MarkLowStock</code></div><div>Сообщить итог → <code>MsgBox</code></div></div></div>
+<div class="slide"><h4>Требования к коду</h4><ul><li><b>Функциональные</b>: что программа делает — считает, сортирует, выделяет.</li><li><b>Нефункциональные</b>: скорость, надёжность при пустых ячейках, понятные имена, комментарии.</li><li><b>Ограничения</b>: версия Excel, формат файла .xlsm, права на запуск макросов.</li></ul></div>
+<div class="slide"><h4>Итог</h4><ul><li>Сначала формулируем цель, потом пишем код.</li><li>Каждая задача становится отдельной процедурой.</li><li>Готовность проверяем по цели: если цель измерима, проверка простая.</li></ul><p class="big" style="font-size:clamp(22px,3vw,30px)">Нет цели — нечего проверять.</p></div>
+</div>
+<div class="dctl"><button class="pv" type="button">← Назад</button><span class="cnt">1 / 6</span><button class="nx" type="button">Вперёд →</button></div>
+</div>
+<h3>Конспект</h3>
+<div class="scroll"><table>
+<thead><tr><th>Понятие</th><th>Вопрос, на который отвечает</th><th>Пример для склада</th></tr></thead>
+<tr><td>Цель</td><td>Что должно получиться?</td><td>Стоимость остатков посчитана, малые остатки видны</td></tr>
+<tr><td>Задача</td><td>Что сделать, чтобы получилось?</td><td>Найти последнюю строку, посчитать суммы, отметить остаток &lt; 10</td></tr>
+<tr><td>Требование</td><td>Каким должен быть результат?</td><td>Работает на таблице любой длины, не падает на пустом листе</td></tr>
+<tr><td>Критерий готовности</td><td>Как проверить?</td><td>Ручной пересчёт строки совпадает с макросом</td></tr>
+</table></div>
+<p>Практическая часть этой темы — написание макроса по поставленной цели — вынесена на лист «Цели кода VBA» (тема 13).</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Чем цель проектирования отличается от задачи?</li><li>Почему цель должна быть измеримой? Приведите пример.</li><li>Что такое декомпозиция и как она связана с процедурами VBA?</li><li>Какие требования к коду называют нефункциональными?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 4 ============ -->
+<section class="tab" id="t4" data-short="Цель отчёта" data-title="Постановка цели для автоматизации отчёта" hidden>
+<h2>Постановка цели для автоматизации отчёта</h2>
+<div class="meta"><span class="chip">Слайд</span><span class="chip">Работа на ПК</span><span class="chip gray">Тема 4</span></div>
+<h3>Слайды</h3>
+<div class="deck" tabindex="0" aria-label="Слайды, листайте стрелками">
+<div class="track">
+<div class="slide"><small>2 ПВТ 25-2 · Липский Л.А.</small><p class="big">Постановка цели для автоматизации отчёта</p><p>Как превратить «надоело считать вручную» в задание, которое можно проверить.</p></div>
+<div class="slide"><h4>Почему автоматизируют именно отчёты</h4><ul><li>Отчёт повторяется: каждую неделю, месяц, семестр.</li><li>Правила расчёта известны заранее и не меняются от раза к разу.</li><li>Ручной счёт занимает время и даёт ошибки, которые замечают слишком поздно.</li></ul><small>Склад: пятничный отчёт об остатках — 40 минут ручной работы каждую неделю.</small></div>
+<div class="slide"><h4>Пять частей постановки цели</h4><div class="tree"><div class="top">Цель автоматизации отчёта</div><div>1. Проблема: как сейчас</div><div>2. Цель: что будет и к какому сроку</div><div>3. Требования: входные и выходные данные</div><div>4. Критерии приёмки: как проверим</div><div>5. Ограничения: версия Excel, формат файла</div></div></div>
+<div class="slide"><h4>Цель с числами</h4><ul><li><b>Плохо:</b> «ускорить отчёт по складу».</li><li><b>Хорошо:</b> «по одной кнопке за 10 секунд формировать лист с итогами по категориям и списком позиций с остатком меньше 10 шт.».</li><li>Числа в цели сразу становятся пунктами проверки.</li></ul></div>
+<div class="slide"><h4>Итог</h4><ul><li>Цель описывает результат для пользователя отчёта, а не код.</li><li>Из цели получаются требования, из требований — процедуры макроса.</li><li>Готовность проверяется по критериям, записанным заранее.</li></ul><p class="big" style="font-size:clamp(22px,3vw,30px)">Цель → ТЗ → макрос → проверка.</p></div>
+</div>
+<div class="dctl"><button class="pv" type="button">← Назад</button><span class="cnt">1 / 5</span><button class="nx" type="button">Вперёд →</button></div>
+</div>
+<h3>Работа на ПК</h3>
+<div class="goal"><b>Цель работы:</b> сформулировать цель автоматизации еженедельного отчёта об остатках склада, описать требования и проверить готовый макрос по критериям из цели.</div>
+
+<h3>1. Исходная ситуация</h3>
+<p>Каждую пятницу кладовщик вручную пересчитывает суммы по всем позициям, ищет товары с малым остатком и переносит их в отдельную таблицу для закупщика. На это уходит около 40 минут, а ошибки в суммах находят уже после отправки отчёта.</p>
+<h3>2. Цель</h3>
+<div class="goal" style="font-size:18px">Создать макрос, который по нажатию одной кнопки за 10 секунд или быстрее формирует лист «Отчёт ДД.ММ» со стоимостью остатков по категориям и списком позиций, которых меньше 10 шт., без ручных правок.</div>
+<h3>3. Техническое задание</h3>
+<div class="scroll"><table>
+<thead><tr><th>Раздел</th><th>Содержание</th></tr></thead>
+<tr><td>Входные данные</td><td>лист «Склад», столбцы A–F, заголовки в строке 1, число строк заранее неизвестно</td></tr>
+<tr><td>Выходные данные</td><td>новый лист «Отчёт ДД.ММ»: блок 1 — итоги по категориям, блок 2 — позиции с остатком &lt; 10, дата и время формирования</td></tr>
+<tr><td>Функции</td><td>проверка данных; расчёт сумм; группировка по категориям; отбор малых остатков; оформление</td></tr>
+<tr><td>Требования к качеству</td><td>время ≤ 10 с на 2 000 строк; пустые и текстовые значения в «Количество» не ломают макрос, а попадают в список ошибок</td></tr>
+<tr><td>Ограничения</td><td>Excel 2016 и новее, файл .xlsm, без надстроек</td></tr>
+<tr><td>Критерий успеха</td><td>суммы совпадают с ручным пересчётом выборочно по 5 позициям; закупщик получает отчёт без доработки</td></tr>
+</table></div>
+<h3>4. Дерево цели</h3>
+<div class="tree" style="margin-bottom:10px">
+<div class="top">Отчёт об остатках за одно нажатие</div>
+<div>Проверить данные</div><div>Посчитать суммы</div><div>Сгруппировать по категориям</div><div>Отобрать остаток &lt; 10</div><div>Оформить и замерить время</div>
+</div>
+<h3>5. Макрос, построенный по цели</h3>
+<pre class="vba" data-f="modReport">Option Explicit
+
+Sub WeeklyStockReport()
+    Dim t As Double, src As Worksheet, rep As Worksheet
+    Dim data As Variant, i As Long, r As Long, k As Variant
+    Dim cats As Object, errs As Long
+
+    t = Timer
+    Application.ScreenUpdating = False
+    Set src = Worksheets("Склад")
+    data = src.Range("A2:F" &amp; src.Cells(src.Rows.Count, "A").End(xlUp).Row).Value
+    Set cats = CreateObject("Scripting.Dictionary")
+
+    Set rep = Worksheets.Add(After:=Worksheets(Worksheets.Count))
+    rep.Name = "Отчёт " &amp; Format(Date, "dd.mm") &amp; " " &amp; Format(Time, "hhmm")
+    rep.Range("A1").Value = "Остатки на " &amp; Format(Now, "dd.mm.yyyy hh:mm")
+    rep.Range("A3:B3").Value = Array("Категория", "Стоимость, тг")
+    rep.Range("D3:F3").Value = Array("Наименование", "Остаток", "Статус")
+
+    r = 4
+    For i = 1 To UBound(data, 1)
+        If Not IsNumeric(data(i, 4)) Or IsEmpty(data(i, 4)) Then
+            errs = errs + 1                                      ' ошибка в данных
+            rep.Cells(r, "D").Value = data(i, 2)
+            rep.Cells(r, "F").Value = "проверить количество"
+            r = r + 1
+        Else
+            cats(data(i, 3)) = cats(data(i, 3)) + data(i, 4) * data(i, 5)
+            If data(i, 4) &lt; 10 Then
+                rep.Cells(r, "D").Value = data(i, 2)
+                rep.Cells(r, "E").Value = data(i, 4)
+                rep.Cells(r, "F").Value = "заказать"
+                r = r + 1
+            End If
+        End If
+    Next i
+
+    i = 4
+    For Each k In cats.Keys
+        rep.Cells(i, "A").Value = k
+        rep.Cells(i, "B").Value = cats(k)
+        i = i + 1
+    Next k
+    rep.Columns("A:F").AutoFit
+    Application.ScreenUpdating = True
+
+    MsgBox "Отчёт готов за " &amp; Format(Timer - t, "0.00") &amp; " с. Ошибок в данных: " &amp; errs
+End Sub</pre>
+<h4>Проверка результата по критериям цели</h4>
+<div class="scroll"><table>
+<thead><tr><th>Критерий</th><th>Факт</th><th>Итог</th></tr></thead>
+<tr><td>Одно нажатие, без ручных правок</td><td>макрос назначен кнопке на листе «Склад»</td><td class="ok">Да</td></tr>
+<tr><td>Время ≤ 10 с</td><td>на учебных 5 строках — доли секунды; на 2 000 строк нужно проверить отдельно</td><td class="ok">Да</td></tr>
+<tr><td>Итоги по категориям</td><td>Бумага 124 500; Офис 23 400; Письменные 1 200</td><td class="ok">Да</td></tr>
+<tr><td>Список остатков &lt; 10</td><td>Ручка синяя — 8; Скрепки 28 мм — 6</td><td class="ok">Да</td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Чёткая цель с числами (одна кнопка, 10 секунд, остаток меньше 10) превратилась в техническое задание, а оно — в структуру макроса. Благодаря этому готовность отчёта проверяется не «на глаз», а по списку критериев.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Из каких частей состоит постановка цели автоматизации?</li><li>Почему в цели указаны конкретные числа?</li><li>Что относится к входным, а что к выходным данным отчёта?</li><li>Как проверить, что цель автоматизации достигнута?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 5 ============ -->
+<section class="tab" id="t5" data-short="Документация" data-title="Документирование цели и задач проекта" hidden>
+<h2>Документирование цели и задач проекта</h2>
+<div class="meta"><span class="chip">Слайд</span><span class="chip gray">Тема 5</span></div>
+<h3>Слайды</h3>
+<div class="deck" tabindex="0" aria-label="Слайды, листайте стрелками">
+<div class="track">
+<div class="slide"><small>2 ПВТ 25-2 · Липский Л.А.</small><p class="big">Документирование цели и задач проекта</p><p>Чтобы через месяц и вы, и другой человек поняли, что делает макрос и зачем.</p></div>
+<div class="slide"><h4>Зачем документировать</h4><ul><li>Цель и задачи, записанные заранее, — основа для проверки готовой программы.</li><li>Другой программист разберётся в коде без автора.</li><li>Пользователь узнает, как запускать макрос и что делать при ошибке.</li></ul></div>
+<div class="slide"><h4>Какие документы бывают</h4><div class="tree"><div class="top">Документация проекта «Склад»</div><div>Паспорт проекта: цель, задачи, исполнитель, сроки</div><div>Техническое задание: данные, функции, требования</div><div>Комментарии в коде</div><div>Лист «Инструкция» для пользователя</div><div>Журнал изменений</div></div></div>
+<div class="slide"><h4>Задачи записывают проверяемо</h4><ul><li>У задачи есть номер: З-1, З-2… — по нему её находят в коде и в отчёте о проверке.</li><li>Для каждой задачи указаны вход, результат и способ проверки.</li><li>Если задача меняется — меняется и запись, и дата в журнале изменений.</li></ul></div>
+<div class="slide"><h4>Документация внутри кода</h4><ul><li>Шапка модуля: назначение, автор, дата, версия.</li><li>Комментарий перед процедурой: что делает, какие параметры, что возвращает.</li><li>Описание макроса в окне <code>Alt + F8</code> → «Параметры» — его видит пользователь.</li></ul></div>
+<div class="slide"><h4>Итог</h4><ul><li>Цель и задачи — в паспорте проекта.</li><li>Номера задач — в комментариях к коду.</li><li>Как пользоваться — на листе «Инструкция».</li></ul><p class="big" style="font-size:clamp(22px,3vw,30px)">Не записано — значит не договорились.</p></div>
+</div>
+<div class="dctl"><button class="pv" type="button">← Назад</button><span class="cnt">1 / 6</span><button class="nx" type="button">Вперёд →</button></div>
+</div>
+<h3>Паспорт проекта «Отчёт об остатках»</h3>
+<div class="scroll"><table>
+<thead><tr><th>Раздел</th><th>Содержание</th></tr></thead>
+<tr><td>Цель</td><td>за одно нажатие формировать отчёт об остатках склада с итогами по категориям</td></tr>
+<tr><td>Задачи</td><td>З-1 найти границы таблицы; З-2 посчитать суммы; З-3 сгруппировать по категориям; З-4 отобрать остаток &lt; 10</td></tr>
+<tr><td>Исполнитель</td><td>Липский Л.А., 2 ПВТ 25-2</td></tr>
+<tr><td>Версия</td><td>1.2 от 11.12.2026</td></tr>
+<tr><td>Критерий готовности</td><td>итог отчёта совпадает с суммой столбца F, малые остатки перечислены все</td></tr>
+</table></div>
+<h3>Шапка модуля и комментарии</h3>
+<pre class="vba" data-f="modReport — раздел объявлений">'==============================================================
+' Модуль:     modReport
+' Назначение: отчёт об остатках склада (цель — см. лист «Паспорт»)
+' Автор:      Липский Л.А., 2 ПВТ 25-2
+' Версия:     1.2 от 11.12.2026
+' Изменения:  1.1 — добавлена проверка пустых ячеек (З-1)
+'             1.2 — порог остатка вынесен в константу (З-4)
+'==============================================================
+Option Explicit
+Const MIN_QTY As Long = 10            ' З-4: порог «мало на складе»
+
+' Возвращает номер последней строки таблицы (З-1).
+' ws — лист с данными; столбец A не должен содержать пропусков.
+Private Function LastRow(ByVal ws As Worksheet) As Long
+    LastRow = ws.Cells(ws.Rows.Count, "A").End(xlUp).Row
+End Function</pre>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Какие документы входят в документацию учебного проекта?</li><li>Что записывают в паспорт проекта?</li><li>Зачем задачам присваивают номера?</li><li>Что должно быть в шапке модуля?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 6 ============ -->
+<section class="tab" id="t6" data-short="Адресация" data-title="Абсолютная и относительная адресация ячеек при выполнении макросов" hidden>
+<h2>Абсолютная и относительная адресация ячеек при выполнении макросов</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 6</span></div>
+<div class="goal"><b>Цель работы:</b> добавить на лист «Склад» столбец «Со скидкой», где скидка берётся из одной ячейки I1, и сравнить абсолютную и относительную адресацию в записанном и написанном вручную коде.</div>
+<h3>Теория</h3>
+<div class="two">
+<div>
+<h4>Запись макроса</h4>
+<p>На вкладке «Разработчик» рядом с кнопкой «Запись макроса» есть переключатель «Относительные ссылки». Без него рекордер пишет точные адреса: <code>Range("G2").Select</code> — макрос всегда работает с G2. С ним рекордер пишет смещения от активной ячейки: <code>ActiveCell.Offset(0, 1).Range("A1").Select</code> — макрос работает там, где стоит курсор.</p>
+<h4>Формулы из VBA</h4>
+<p>Свойство <code>Formula</code> принимает адрес в стиле A1, где знак <code>$</code> закрепляет строку или столбец. Свойство <code>FormulaR1C1</code> записывает адрес числами: <code>R1C9</code> — строго строка 1, столбец 9 (то есть $I$1), а <code>RC[-1]</code> — та же строка, на столбец левее.</p>
+</div>
+<div class="box">
+<h4>Одна ссылка, разные записи (для ячейки G2)</h4>
+<div class="scroll"><table>
+<thead><tr><th>A1</th><th>R1C1</th><th>Вид</th></tr></thead>
+<tr><td><code>F2</code></td><td><code>RC[-1]</code></td><td>относительная</td></tr>
+<tr><td><code>$I$1</code></td><td><code>R1C9</code></td><td>абсолютная</td></tr>
+<tr><td><code>$F2</code></td><td><code>RC6</code></td><td>смешанная</td></tr>
+<tr><td><code>I$1</code></td><td><code>R1C[2]</code></td><td>смешанная</td></tr>
+</table></div>
+</div>
+</div>
+<h3>Код</h3>
+<pre class="vba" data-f="modAddress">Option Explicit
+
+' Абсолютная адресация: всегда одни и те же ячейки
+Sub DiscountAbsolute()
+    Range("H1").Value = "Скидка"
+    Range("I1").Value = 0.05
+    Range("G1").Value = "Со скидкой"
+    Range("G2:G6").Formula = "=F2*(1-$I$1)"   ' F2 сдвигается по строкам, $I$1 — нет
+End Sub
+
+' Относительная адресация: работает от активной ячейки
+' (выделите любую ячейку в столбце F и запустите)
+Sub DiscountHere()
+    ActiveCell.Offset(0, 1).FormulaR1C1 = "=RC[-1]*(1-R1C9)"
+End Sub
+
+' Итоговый вариант: границы ищутся, адресация в R1C1
+Sub DiscountAll()
+    Dim lastRow As Long
+    lastRow = Cells(Rows.Count, "A").End(xlUp).Row
+    Range("G2:G" &amp; lastRow).FormulaR1C1 = "=RC[-1]*(1-R1C9)"
+End Sub</pre>
+<h4>Результат на листе «Склад» (скидка 5%)</h4>
+<div class="scroll"><table class="xl">
+<tr><th>Код</th><th>Наименование</th><th>Категория</th><th>Количество</th><th>Цена</th><th>Сумма</th><th>Со скидкой</th></tr>
+<tr><td class="n">1001</td><td>Бумага А4</td><td>Бумага</td><td class="n">45</td><td class="n">2 500</td><td class="n">112 500</td><td class="n">106 875</td></tr>
+<tr><td class="n">1002</td><td>Ручка синяя</td><td>Письменные</td><td class="n">8</td><td class="n">150</td><td class="n">1 200</td><td class="n">1 140</td></tr>
+<tr><td class="n">1003</td><td>Степлер</td><td>Офис</td><td class="n">12</td><td class="n">1 800</td><td class="n">21 600</td><td class="n">20 520</td></tr>
+<tr><td class="n">1004</td><td>Скрепки 28 мм</td><td>Офис</td><td class="n">6</td><td class="n">300</td><td class="n">1 800</td><td class="n">1 710</td></tr>
+<tr><td class="n">1005</td><td>Тетрадь 48 л</td><td>Бумага</td><td class="n">30</td><td class="n">400</td><td class="n">12 000</td><td class="n">11 400</td></tr>
+</table></div>
+<p>Если в I1 написать 10%, весь столбец G пересчитается сразу: формулы ссылаются на одну закреплённую ячейку. Если же убрать знаки <code>$</code>, в G3 окажется <code>=F3*(1-I2)</code>, а I2 пустая — скидка пропадёт.</p>
+<h3>Вывод</h3>
+<p>Абсолютные адреса подходят для того, что всегда лежит в одном месте: шапка, ячейка с параметром. Относительные — для действий, которые повторяются для каждой строки или выполняются там, где стоит курсор. Стиль R1C1 удобен в VBA: одна и та же строка формулы подходит для всех ячеек столбца.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Что меняет переключатель «Относительные ссылки» при записи макроса?</li><li>Как записать ссылку $I$1 в стиле R1C1?</li><li>Почему формулу можно присвоить сразу диапазону G2:G6?</li><li>Что получится в G3, если в формуле не закрепить I1?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 7 ============ -->
+<section class="tab" id="t7" data-short="Задачи VBA" data-title="Постановка задач автоматизации средствами VBA" hidden>
+<h2>Постановка задач автоматизации средствами VBA</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 7</span></div>
+<div class="goal"><b>Цель работы:</b> поставить задачи для автоматизации прихода товара на склад и реализовать каждую задачу отдельной процедурой VBA.</div>
+<h3>Исходная ситуация</h3>
+<p>При поставке кладовщик ищет товар в таблице по коду, прибавляет количество в уме и записывает приход в тетрадь. Цель автоматизации: оформлять приход за одно действие, без поиска строки и без ошибок в сложении.</p>
+<h3>Постановка задач</h3>
+<div class="scroll"><table>
+<thead><tr><th>№</th><th>Задача</th><th>Вход</th><th>Результат</th><th>Процедура</th></tr></thead>
+<tr><td>З-1</td><td>Получить код и количество, отсечь неверный ввод</td><td>ввод пользователя</td><td>число &gt; 0 или выход</td><td><code>ReceiveGoods</code></td></tr>
+<tr><td>З-2</td><td>Найти строку товара по коду</td><td>код</td><td>номер строки или 0</td><td><code>FindRow</code></td></tr>
+<tr><td>З-3</td><td>Увеличить остаток и пересчитать сумму</td><td>строка, количество</td><td>новые D и F</td><td><code>AddQty</code></td></tr>
+<tr><td>З-4</td><td>Записать приход в журнал</td><td>код, количество</td><td>строка на листе «Приход»</td><td><code>LogReceipt</code></td></tr>
+</table></div>
+<h3>Код</h3>
+<pre class="vba" data-f="modReceipt">Option Explicit
+' Цель: оформлять приход товара за одно действие
+
+Sub ReceiveGoods()
+    Dim code As Variant, qty As Variant, r As Long
+    code = Application.InputBox("Код товара", "Приход", Type:=1)    ' З-1
+    If VarType(code) = vbBoolean Then Exit Sub                       ' нажали «Отмена»
+    qty = Application.InputBox("Количество, шт.", "Приход", Type:=1)
+    If VarType(qty) = vbBoolean Then Exit Sub
+    If qty &lt;= 0 Then MsgBox "Количество должно быть больше нуля": Exit Sub
+
+    r = FindRow(CLng(code))                                          ' З-2
+    If r = 0 Then MsgBox "Товар с кодом " &amp; code &amp; " не найден": Exit Sub
+    AddQty r, CLng(qty)                                              ' З-3
+    LogReceipt CLng(code), CLng(qty)                                 ' З-4
+    MsgBox "Принято: " &amp; Worksheets("Склад").Cells(r, "B").Value &amp; ", +" &amp; qty &amp; " шт."
+End Sub
+
+Function FindRow(ByVal code As Long) As Long
+    Dim c As Range
+    Set c = Worksheets("Склад").Columns("A").Find(What:=code, LookAt:=xlWhole)
+    If Not c Is Nothing Then FindRow = c.Row
+End Function
+
+Sub AddQty(ByVal r As Long, ByVal qty As Long)
+    With Worksheets("Склад")
+        .Cells(r, "D").Value = .Cells(r, "D").Value + qty
+        .Cells(r, "F").Value = .Cells(r, "D").Value * .Cells(r, "E").Value
+    End With
+End Sub
+
+Sub LogReceipt(ByVal code As Long, ByVal qty As Long)
+    Dim r As Long
+    With Worksheets("Приход")
+        r = .Cells(.Rows.Count, "A").End(xlUp).Row + 1
+        .Cells(r, "A").Value = Now
+        .Cells(r, "B").Value = code
+        .Cells(r, "C").Value = qty
+    End With
+End Sub</pre>
+<h4>Проверка задач</h4>
+<div class="scroll"><table>
+<thead><tr><th>Ввод</th><th>Ожидаем</th><th>Получили</th></tr></thead>
+<tr><td>1002, 50</td><td>ручек 8 + 50 = 58, сумма 8 700, строка в «Приходе»</td><td class="ok">так и есть</td></tr>
+<tr><td>9999, 5</td><td>сообщение «не найден», данные не меняются</td><td class="ok">так и есть</td></tr>
+<tr><td>1003, −4</td><td>сообщение о неверном количестве</td><td class="ok">так и есть</td></tr>
+<tr><td>«Отмена» в первом окне</td><td>тихий выход</td><td class="ok">так и есть</td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Задача автоматизации поставлена правильно, если у неё есть вход, результат и способ проверки. Тогда каждая задача превращается в отдельную процедуру, а таблица постановки задач служит планом тестирования.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Чем постановка задачи отличается от цели автоматизации?</li><li>Что возвращает <code>Application.InputBox</code> при нажатии «Отмена»?</li><li>Почему <code>FindRow</code> возвращает 0, если товар не найден?</li><li>Какая задача из таблицы отвечает за журнал прихода?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 8 ============ -->
+<section class="tab" id="t8" data-short="Сортировка" data-title="Автоматизация сортировки, фильтрации и формирования отчётов" hidden>
+<h2>Автоматизация сортировки, фильтрации и формирования отчётов</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip">Работа на ПК</span><span class="chip gray">Тема 8</span></div>
+<div class="goal"><b>Цель работы:</b> написать макрос, который сортирует лист «Склад», отбирает нужную категорию и строит на отдельном листе «Отчёт» таблицу с итогом.</div>
+
+<h3>Теория</h3>
+<div class="two">
+<div>
+<h4>Сортировка</h4>
+<p>В VBA у каждого листа есть объект <code>Sort</code>. В него добавляют ключи сортировки (<code>SortFields.Add</code>), указывают диапазон (<code>SetRange</code>), наличие строки заголовков (<code>Header = xlYes</code>) и применяют (<code>Apply</code>). Ключей может быть несколько: сначала по категории, внутри категории — по сумме.</p>
+<h4>Фильтрация</h4>
+<p>Метод <code>Range.AutoFilter</code> включает автофильтр. Параметр <code>Field</code> — номер столбца внутри диапазона, <code>Criteria1</code> — условие: текст (<code>"Бумага"</code>), сравнение (<code>"&lt;10"</code>) или шаблон (<code>"Р*"</code>). Для двух условий добавляют <code>Operator:=xlAnd</code> или <code>xlOr</code> и <code>Criteria2</code>.</p>
+<h4>Формирование отчёта</h4>
+<p>Видимые после фильтра строки берут через <code>SpecialCells(xlCellTypeVisible)</code> и копируют на новый лист. Итог считают формулой <code>=SUM()</code>, чтобы он пересчитывался при правке отчёта.</p>
+</div>
+<div class="box">
+<h4>Ключевые элементы</h4>
+<div class="scroll"><table>
+<thead><tr><th>Элемент</th><th>Назначение</th></tr></thead>
+<tr><td><code>.SortFields.Clear</code></td><td>убрать старые ключи</td></tr>
+<tr><td><code>Order:=xlDescending</code></td><td>по убыванию</td></tr>
+<tr><td><code>AutoFilterMode</code></td><td>включён ли фильтр</td></tr>
+<tr><td><code>xlCellTypeVisible</code></td><td>только видимые ячейки</td></tr>
+<tr><td><code>Worksheets.Add</code></td><td>новый лист</td></tr>
+<tr><td><code>Columns.AutoFit</code></td><td>ширина по содержимому</td></tr>
+</table></div>
+</div>
+</div>
+
+<h3>Работа в программе VBA</h3>
+<pre class="vba" data-f="Module2 — отчёт по категории">Option Explicit
+
+Sub BuildStockReport()
+    Dim src As Worksheet, rep As Worksheet
+    Dim lastRow As Long, repLast As Long
+    Dim cat As String
+
+    Set src = ThisWorkbook.Worksheets("Склад")
+    lastRow = src.Cells(src.Rows.Count, "A").End(xlUp).Row
+    cat = InputBox("Категория для отчёта:", "Отчёт", "Бумага")
+    If cat = "" Then Exit Sub
+
+    ' 1. Сортировка: категория А-Я, внутри неё сумма по убыванию
+    With src.Sort
+        .SortFields.Clear
+        .SortFields.Add Key:=src.Range("C2:C" &amp; lastRow), Order:=xlAscending
+        .SortFields.Add Key:=src.Range("F2:F" &amp; lastRow), Order:=xlDescending
+        .SetRange src.Range("A1:F" &amp; lastRow)
+        .Header = xlYes
+        .Apply
+    End With
+
+    ' 2. Фильтр по выбранной категории
+    If src.AutoFilterMode Then src.AutoFilterMode = False
+    src.Range("A1:F" &amp; lastRow).AutoFilter Field:=3, Criteria1:=cat
+
+    ' 3. Новый лист «Отчёт» (старый удаляем без вопросов)
+    Application.DisplayAlerts = False
+    On Error Resume Next
+    ThisWorkbook.Worksheets("Отчёт").Delete
+    On Error GoTo 0
+    Application.DisplayAlerts = True
+    Set rep = ThisWorkbook.Worksheets.Add(After:=src)
+    rep.Name = "Отчёт"
+
+    src.Range("A1:F" &amp; lastRow).SpecialCells(xlCellTypeVisible).Copy rep.Range("A1")
+    src.AutoFilterMode = False
+
+    ' 4. Итог и оформление
+    repLast = rep.Cells(rep.Rows.Count, "A").End(xlUp).Row
+    rep.Cells(repLast + 1, "E").Value = "Итого:"
+    rep.Cells(repLast + 1, "F").Formula = "=SUM(F2:F" &amp; repLast &amp; ")"
+    rep.Range("E" &amp; repLast + 1 &amp; ":F" &amp; repLast + 1).Font.Bold = True
+    rep.Range("A1:F1").Font.Bold = True
+    rep.Columns("A:F").AutoFit
+End Sub</pre>
+
+<h3>Работа на ПК: порядок выполнения</h3>
+<ol class="steps">
+<li>Создать в книге лист «Склад» и заполнить его по образцу со страницы «Содержание» (столбцы A–F, заголовки в строке 1).</li>
+<li>В редакторе VBA добавить модуль и вставить процедуру <code>BuildStockReport</code>.</li>
+<li>На листе «Склад» вставить кнопку: Разработчик → Вставить → Кнопка, назначить ей макрос.</li>
+<li>Нажать кнопку, в окне ввести «Бумага».</li>
+<li>Проверить: лист «Склад» отсортирован, фильтр снят, появился лист «Отчёт».</li>
+<li>Повторить для категории «Офис» и убедиться, что старый отчёт заменился новым.</li>
+</ol>
+<h4>Результат: лист «Отчёт» для категории «Бумага»</h4>
+<div class="scroll"><table class="xl">
+<tr><th>Код</th><th>Наименование</th><th>Категория</th><th>Количество</th><th>Цена</th><th>Сумма</th></tr>
+<tr><td class="n">1001</td><td>Бумага А4</td><td>Бумага</td><td class="n">45</td><td class="n">2 500</td><td class="n">112 500</td></tr>
+<tr><td class="n">1005</td><td>Тетрадь 48 л</td><td>Бумага</td><td class="n">30</td><td class="n">400</td><td class="n">12 000</td></tr>
+<tr><td></td><td></td><td></td><td></td><td><b>Итого:</b></td><td class="n"><b>124 500</b></td></tr>
+</table></div>
+<h4>Варианты условий фильтра</h4>
+<div class="scroll"><table>
+<thead><tr><th>Задача</th><th>Параметры AutoFilter</th></tr></thead>
+<tr><td>Товары, которых меньше 10 шт.</td><td><code>Field:=4, Criteria1:="&lt;10"</code></td></tr>
+<tr><td>Сумма от 10 000 до 50 000 ₸</td><td><code>Field:=6, Criteria1:="&gt;=10000", Operator:=xlAnd, Criteria2:="&lt;=50000"</code></td></tr>
+<tr><td>Категория «Офис» или «Бумага»</td><td><code>Field:=3, Criteria1:="Офис", Operator:=xlOr, Criteria2:="Бумага"</code></td></tr>
+<tr><td>Три самых дорогих позиции</td><td><code>Field:=6, Criteria1:="3", Operator:=xlTop10Items</code></td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Сортировка, фильтр и копирование видимых строк вместе дают готовый отчёт за одно нажатие кнопки. Важно возвращать лист-источник в исходное состояние (снимать фильтр) и удалять старый отчёт, иначе повторный запуск закончится ошибкой «лист с таким именем уже есть».</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Какие свойства и методы объекта <code>Sort</code> нужны для сортировки по двум ключам?</li><li>Что означает параметр <code>Field</code> в методе <code>AutoFilter</code>?</li><li>Зачем нужен <code>SpecialCells(xlCellTypeVisible)</code>?</li><li>Почему итог в отчёте лучше записывать формулой, а не числом?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 9 ============ -->
+<section class="tab" id="t9" data-short="Тестирование" data-title="Тестирование и анализ результатов выполнения макросов" hidden>
+<h2>Тестирование и анализ результатов выполнения макросов</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 9</span></div>
+<div class="goal"><b>Цель работы:</b> проверить функцию статуса остатка набором тестов, найти ошибку на границе диапазона, исправить её и доказать исправление повторным прогоном.</div>
+<h3>Теория</h3>
+<div class="two">
+<div>
+<h4>Виды ошибок</h4>
+<p><b>Синтаксические</b> редактор подсвечивает сразу. <b>Ошибки выполнения</b> останавливают макрос с окном «Run-time error» — например, деление на ноль или несуществующий лист. <b>Логические</b> ошибки самые опасные: макрос работает, но результат неверен. Их находят только тестами.</p>
+<h4>Тестовый набор</h4>
+<p>Для каждого правила берут обычное значение, значения на границах и неправильные данные. Ожидаемый результат записывают <i>до</i> запуска.</p>
+</div>
+<div class="box">
+<h4>Инструменты отладки</h4>
+<div class="scroll"><table>
+<thead><tr><th>Клавиша</th><th>Что делает</th></tr></thead>
+<tr><td><code>F8</code></td><td>выполнить одну строку</td></tr>
+<tr><td><code>F9</code></td><td>точка останова</td></tr>
+<tr><td><code>Ctrl + G</code></td><td>окно Immediate, вывод <code>Debug.Print</code></td></tr>
+<tr><td>View → Locals</td><td>значения всех переменных</td></tr>
+<tr><td>Debug → Add Watch</td><td>следить за выражением</td></tr>
+</table></div>
+</div>
+</div>
+<h3>Правила статуса и тесты</h3>
+<div class="scroll"><table>
+<thead><tr><th>Остаток</th><th>Статус</th><th>Тестовые значения</th></tr></thead>
+<tr><td>10 и больше</td><td>норма</td><td>45, 10 (граница)</td></tr>
+<tr><td>1–9</td><td>заказать</td><td>9 (граница), 1</td></tr>
+<tr><td>0</td><td>нет в наличии</td><td>0</td></tr>
+<tr><td>меньше 0, пусто, текст</td><td>ошибка данных</td><td>−3, пусто, «abc»</td></tr>
+</table></div>
+<pre class="vba" data-f="modTest">Option Explicit
+
+Function StockStatus(ByVal qty As Variant) As String
+    If IsEmpty(qty) Or Not IsNumeric(qty) Then
+        StockStatus = "ошибка данных"
+    ElseIf qty &lt; 0 Then
+        StockStatus = "ошибка данных"
+    ElseIf qty = 0 Then
+        StockStatus = "нет в наличии"
+    ElseIf qty &lt; 10 Then             ' версия 1: было qty &lt;= 10 — ошибка на границе
+        StockStatus = "заказать"
+    Else
+        StockStatus = "норма"
+    End If
+End Function
+
+Sub TestStockStatus()
+    Dim t As Variant, i As Long, got As String, fails As Long
+    t = Array(Array(45, "норма"), Array(10, "норма"), Array(9, "заказать"), _
+              Array(1, "заказать"), Array(0, "нет в наличии"), Array(-3, "ошибка данных"), _
+              Array(Empty, "ошибка данных"), Array("abc", "ошибка данных"))
+    For i = 0 To UBound(t)
+        got = StockStatus(t(i)(0))
+        If got &lt;&gt; t(i)(1) Then fails = fails + 1
+        Debug.Print IIf(got = t(i)(1), "OK  ", "FAIL"); " остаток="; t(i)(0); " -&gt; "; got
+    Next i
+    Debug.Print "Тестов: "; UBound(t) + 1; "  ошибок: "; fails
+End Sub</pre>
+<h3>Анализ результатов</h3>
+<div class="scroll"><table>
+<thead><tr><th>Прогон</th><th>Итог</th><th>Анализ</th></tr></thead>
+<tr><td>Версия 1 (<code>qty &lt;= 10</code>)</td><td class="bad">7 OK, 1 FAIL</td><td>остаток 10 получил «заказать», хотя 10 — это уже норма. Ошибка в знаке сравнения на границе.</td></tr>
+<tr><td>Версия 2 (<code>qty &lt; 10</code>)</td><td class="ok">8 OK, 0 FAIL</td><td>все правила выполняются, в том числе для пустой ячейки и текста</td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Тест на граничное значение нашёл логическую ошибку, которую не видно при обычных данных склада. Тестовая процедура запускается за секунду, поэтому её стоит прогонять после каждой правки кода.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Чем логическая ошибка отличается от ошибки выполнения?</li><li>Почему в тестовый набор обязательно включают граничные значения?</li><li>Как пошагово выполнить макрос и посмотреть значения переменных?</li><li>Куда выводит результат <code>Debug.Print</code>?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 10 ============ -->
+<section class="tab" id="t10" data-short="Типы данных" data-title="Основные типы данных языка VBA" hidden>
+<h2>Основные типы данных языка VBA</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 10</span></div>
+<div class="goal"><b>Цель работы:</b> подобрать типы данных для полей товара, проверить их функцией <code>TypeName</code> и разобрать ошибку переполнения, которая возникает при неудачном выборе типа.</div>
+<h3>Теория</h3>
+<div class="scroll"><table>
+<thead><tr><th>Тип</th><th>Байт</th><th>Диапазон / что хранит</th><th>Поле склада</th></tr></thead>
+<tr><td><code>Byte</code></td><td class="n">1</td><td>0 … 255</td><td>—</td></tr>
+<tr><td><code>Integer</code></td><td class="n">2</td><td>−32 768 … 32 767</td><td>количество (небольшое)</td></tr>
+<tr><td><code>Long</code></td><td class="n">4</td><td>около ±2,1 млрд</td><td>код товара, номер строки</td></tr>
+<tr><td><code>Double</code></td><td class="n">8</td><td>дробные числа, 15 знаков</td><td>коэффициенты, проценты</td></tr>
+<tr><td><code>Currency</code></td><td class="n">8</td><td>деньги, 4 знака после запятой без ошибок округления</td><td>цена, сумма</td></tr>
+<tr><td><code>String</code></td><td class="n">—</td><td>текст</td><td>наименование, категория</td></tr>
+<tr><td><code>Date</code></td><td class="n">8</td><td>дата и время</td><td>дата поступления</td></tr>
+<tr><td><code>Boolean</code></td><td class="n">2</td><td>True / False</td><td>признак «мало на складе»</td></tr>
+<tr><td><code>Variant</code></td><td class="n">16+</td><td>что угодно, тип определяется при присваивании</td><td>значение ячейки «как есть»</td></tr>
+</table></div>
+<p>Без явного типа переменная получает тип <code>Variant</code>: она больше по размеру и не защищает от ошибок. Поэтому в начале модуля пишут <code>Option Explicit</code>, а у каждой переменной указывают тип.</p>
+<h3>Код</h3>
+<pre class="vba" data-f="modTypes">Option Explicit
+
+Sub ShowTypes()
+    Dim code As Long, itemName As String, qty As Integer
+    Dim price As Currency, total As Currency
+    Dim arrived As Date, lowStock As Boolean, raw As Variant
+
+    With Worksheets("Склад")
+        code = .Range("A2").Value
+        itemName = .Range("B2").Value
+        qty = .Range("D2").Value
+        price = .Range("E2").Value
+        raw = .Range("B2").Value
+    End With
+    total = qty * price
+    arrived = DateSerial(2026, 12, 1)
+    lowStock = (qty &lt; 10)
+
+    Debug.Print "code", TypeName(code), code
+    Debug.Print "itemName", TypeName(itemName), itemName
+    Debug.Print "qty", TypeName(qty), qty
+    Debug.Print "total", TypeName(total), total
+    Debug.Print "arrived", TypeName(arrived), arrived
+    Debug.Print "lowStock", TypeName(lowStock), lowStock
+    Debug.Print "raw", TypeName(raw), raw
+End Sub
+
+Sub OverflowDemo()
+    Dim total As Long
+    On Error GoTo Fail
+    total = 45 * 2500           ' оба числа Integer: переполнение ещё до присваивания
+    Exit Sub
+Fail:
+    Debug.Print "Ошибка " &amp; Err.Number &amp; ": " &amp; Err.Description
+    total = CLng(45) * 2500     ' исправление: один множитель типа Long
+    Debug.Print "После исправления: "; total
+End Sub</pre>
+<h4>Окно Immediate</h4>
+<div class="scroll"><table>
+<thead><tr><th>Переменная</th><th>TypeName</th><th>Значение</th></tr></thead>
+<tr><td>code</td><td>Long</td><td>1001</td></tr>
+<tr><td>itemName</td><td>String</td><td>Бумага А4</td></tr>
+<tr><td>qty</td><td>Integer</td><td>45</td></tr>
+<tr><td>total</td><td>Currency</td><td>112500</td></tr>
+<tr><td>arrived</td><td>Date</td><td>01.12.2026</td></tr>
+<tr><td>lowStock</td><td>Boolean</td><td>False</td></tr>
+<tr><td>raw</td><td>String</td><td>Бумага А4 (Variant хранит строку)</td></tr>
+<tr><td colspan="3"><code>OverflowDemo</code>: «Ошибка 6: Overflow», после исправления 112500</td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Тип данных определяет, сколько памяти занимает значение и какие числа в него помещаются. Для денег выбирают <code>Currency</code>, для кодов и номеров строк — <code>Long</code>. Пример с 45 × 2500 показывает, что переполнение возникает уже при вычислении выражения, если оба множителя имеют тип <code>Integer</code>.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Почему для номера строки используют <code>Long</code>, а не <code>Integer</code>?</li><li>Чем <code>Currency</code> лучше <code>Double</code> для денежных сумм?</li><li>Что возвращает функция <code>TypeName</code>?</li><li>Почему выражение <code>45 * 2500</code> вызывает ошибку Overflow?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 11 ============ -->
+<section class="tab" id="t11" data-short="Структура VBA" data-title="Структура проекта VBA — работа в программе VBA" hidden>
+<h2>Структура проекта VBA</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 11</span></div>
+<div class="goal"><b>Задание:</b> разложить код проекта «Склад» по компонентам: событие книги — в ЭтаКнига, событие листа — в модуль листа, общая логика — в стандартный модуль, описание товара — в модуль класса.</div>
+<h3>План проекта</h3>
+<div class="scroll"><table>
+<thead><tr><th>Компонент</th><th>Как добавить</th><th>Что делает</th></tr></thead>
+<tr><td>ЭтаКнига</td><td>есть всегда</td><td>перед сохранением пишет дату в H1 листа «Склад»</td></tr>
+<tr><td>Лист1 (Склад)</td><td>есть всегда</td><td>при выделении строки показывает остаток в строке состояния</td></tr>
+<tr><td>clsItem</td><td>Insert → Class Module, <code>(Name) = clsItem</code></td><td>объект «товар» со свойствами и стоимостью</td></tr>
+<tr><td>modStock</td><td>Insert → Module, <code>(Name) = modStock</code></td><td>загрузка товара из строки, макрос для пользователя</td></tr>
+</table></div>
+<h3>Код компонентов</h3>
+<pre class="vba" data-f="ЭтаКнига">Private Sub Workbook_BeforeSave(ByVal SaveAsUI As Boolean, Cancel As Boolean)
+    Worksheets("Склад").Range("H1").Value = "Сохранено: " &amp; Format(Now, "dd.mm.yyyy hh:mm")
+End Sub</pre>
+<pre class="vba" data-f="Лист1 (Склад)">Private Sub Worksheet_SelectionChange(ByVal Target As Range)
+    If Target.Row &lt; 2 Or Me.Cells(Target.Row, "A").Value = "" Then
+        Application.StatusBar = False                 ' вернуть обычную строку состояния
+    Else
+        Application.StatusBar = Me.Cells(Target.Row, "B").Value &amp; ": остаток " &amp; _
+                                Me.Cells(Target.Row, "D").Value &amp; " шт."
+    End If
+End Sub</pre>
+<pre class="vba" data-f="clsItem (модуль класса)">Option Explicit
+Public Code As Long
+Public Title As String
+Public Qty As Long
+Public Price As Currency
+
+Public Function StockValue() As Currency
+    StockValue = Qty * Price
+End Function</pre>
+<pre class="vba" data-f="modStock">Option Explicit
+
+Public Function LoadItem(ByVal r As Long) As clsItem
+    Dim it As New clsItem
+    With Worksheets("Склад")
+        it.Code = .Cells(r, "A").Value
+        it.Title = .Cells(r, "B").Value
+        it.Qty = .Cells(r, "D").Value
+        it.Price = .Cells(r, "E").Value
+    End With
+    Set LoadItem = it
+End Function
+
+Public Sub ShowItem()
+    Dim it As clsItem
+    If ActiveCell.Row &lt; 2 Then Exit Sub
+    Set it = LoadItem(ActiveCell.Row)
+    MsgBox it.Title &amp; " (" &amp; it.Code &amp; "): " &amp; it.Qty &amp; " шт. на " &amp; it.StockValue &amp; " тг"
+End Sub</pre>
+<h4>Проверка</h4>
+<div class="scroll"><table>
+<thead><tr><th>Действие</th><th>Результат</th></tr></thead>
+<tr><td>Выделить ячейку B4</td><td>строка состояния: «Степлер: остаток 12 шт.»</td></tr>
+<tr><td>Запустить <code>ShowItem</code> на строке 4</td><td>«Степлер (1003): 12 шт. на 21600 тг»</td></tr>
+<tr><td>Сохранить книгу <code>Ctrl + S</code></td><td>в H1 появилось «Сохранено: 11.12.2026 …»</td></tr>
+<tr><td>Модуль → правой кнопкой → Export File</td><td>получены файлы modStock.bas и clsItem.cls</td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Событие срабатывает только в модуле своего объекта: <code>Workbook_BeforeSave</code> — в ЭтаКнига, <code>Worksheet_SelectionChange</code> — в модуле листа. Общие процедуры живут в стандартном модуле, а класс собирает данные товара и правило расчёта стоимости в одном месте.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Почему <code>Workbook_BeforeSave</code> не сработает, если написать его в modStock?</li><li>Что означает <code>Me</code> в модуле листа?</li><li>Как создать объект класса <code>clsItem</code>?</li><li>Как перенести модуль в другую книгу?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 12 ============ -->
+<section class="tab" id="t12" data-short="Функции VBA" data-title="Отличие макросов от встроенных функций Excel — работа в программе VBA" hidden>
+<h2>Отличие макросов от встроенных функций Excel</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 12</span></div>
+<div class="goal"><b>Цель работы:</b> посчитать стоимость склада тремя способами — встроенной функцией, функцией пользователя и макросом — и опытом показать, чем они отличаются.</div>
+<h3>Код</h3>
+<pre class="vba" data-f="modCompare">Option Explicit
+
+' Функция пользователя: вызывается на листе как встроенная
+Function StockTotal(qty As Range, price As Range) As Currency
+    Dim i As Long
+    For i = 1 To qty.Cells.Count
+        StockTotal = StockTotal + qty.Cells(i).Value * price.Cells(i).Value
+    Next i
+End Function
+
+' Макрос: записывает в ячейку число, а не формулу
+Sub WriteTotal()
+    With Worksheets("Склад")
+        .Range("I3").Value = Application.WorksheetFunction.SumProduct(.Range("D2:D6"), .Range("E2:E6"))
+    End With
+End Sub
+
+' Попытка изменить лист из функции, вызванной в ячейке
+Function TryPaint(c As Range) As String
+    c.Interior.Color = vbYellow
+    TryPaint = "покрашено"
+End Function</pre>
+<h3>Опыт</h3>
+<div class="scroll"><table>
+<thead><tr><th>Ячейка</th><th>Что в ней</th><th>D2 = 45</th><th>После D2 = 50</th></tr></thead>
+<tr><td>I1</td><td>встроенная <code>=СУММПРОИЗВ(D2:D6;E2:E6)</code></td><td class="n">149 100</td><td class="n ok">161 600</td></tr>
+<tr><td>I2</td><td>пользовательская <code>=StockTotal(D2:D6;E2:E6)</code></td><td class="n">149 100</td><td class="n ok">161 600</td></tr>
+<tr><td>I3</td><td>число, записанное макросом <code>WriteTotal</code></td><td class="n">149 100</td><td class="n bad">149 100</td></tr>
+<tr><td>I4</td><td><code>=TryPaint(B2)</code></td><td>#ЗНАЧ!</td><td>#ЗНАЧ!, B2 не покрашена</td></tr>
+</table></div>
+<p>Проверка расчёта: 50 × 2 500 = 125 000; остальные позиции дают 36 600; всего 161 600. Число в I3 станет верным только после повторного запуска <code>WriteTotal</code>.</p>
+<h3>Анализ</h3>
+<div class="two">
+<div>
+<h4>Функции (I1, I2)</h4>
+<p>Пересчитываются сами, когда меняются их аргументы. Функция пользователя ведёт себя как встроенная, но её код открыт и его можно менять. Менять оформление или другие ячейки функция не может — поэтому <code>TryPaint</code> вернула ошибку.</p>
+</div>
+<div>
+<h4>Макрос (I3)</h4>
+<p>Выполняет действие один раз и оставляет результат «застывшим». Зато макрос может использовать любые функции листа через <code>Application.WorksheetFunction</code> и делать то, что формуле недоступно.</p>
+</div>
+</div>
+<h3>Вывод</h3>
+<p>Значение, которое должно быть всегда актуальным, лучше считать формулой или функцией пользователя. Макрос нужен для действий: оформления, переноса данных, построения отчёта. Если макрос пишет итог числом, его нужно запускать после каждого изменения данных.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Почему после изменения D2 значение в I3 не изменилось?</li><li>Как вызвать функцию листа <code>СУММПРОИЗВ</code> из кода VBA?</li><li>Почему <code>TryPaint</code> возвращает #ЗНАЧ!?</li><li>В каком модуле должна находиться функция пользователя, чтобы её видел лист?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 13 ============ -->
+<section class="tab" id="t13" data-short="Цели кода VBA" data-title="Задачи и цели в проектировании кода — работа в программе VBA" hidden>
+<h2>Задачи и цели в проектировании кода</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 13</span></div>
+<h3>Работа в программе VBA</h3>
+<div class="two">
+<div>
+<div class="goal"><b>Цель макроса:</b> одним запуском посчитать стоимость каждой позиции склада и выделить товары, которых осталось меньше 10 штук.</div>
+<h4>Задачи</h4>
+<ol class="steps">
+<li>Определить последнюю заполненную строку, чтобы макрос работал с таблицей любого размера.</li>
+<li>Для каждой строки вычислить «Сумма = Количество × Цена».</li>
+<li>Закрасить ячейку количества, если товара меньше 10 шт., и снять заливку у остальных.</li>
+<li>Сообщить пользователю, сколько строк обработано.</li>
+</ol>
+</div>
+<div class="box">
+<h4>Ход работы</h4>
+<ol class="steps">
+<li>Сохранить книгу как «Книга Excel с поддержкой макросов (*.xlsm)».</li>
+<li>Открыть редактор: <code>Alt + F11</code>.</li>
+<li>Insert → Module, вставить код.</li>
+<li>Запуск: курсор внутри <code>ProcessStock</code>, клавиша <code>F5</code>.</li>
+</ol>
+</div>
+</div>
+<pre class="vba" data-f="Module1 — задачи как процедуры">Option Explicit
+' Цель: посчитать стоимость остатков и отметить товары,
+' которые пора дозаказать (меньше 10 шт.)
+
+Sub ProcessStock()                    ' управляющая процедура
+    Dim lastRow As Long
+    lastRow = Cells(Rows.Count, "A").End(xlUp).Row   ' задача 1
+    If lastRow &lt; 2 Then
+        MsgBox "На листе нет данных"
+        Exit Sub
+    End If
+    CalcSums lastRow                  ' задача 2
+    MarkLowStock lastRow, 10          ' задача 3
+    MsgBox "Готово. Обработано строк: " &amp; (lastRow - 1)   ' задача 4
+End Sub
+
+Sub CalcSums(ByVal lastRow As Long)
+    Dim r As Long
+    For r = 2 To lastRow
+        Cells(r, "F").Value = Cells(r, "D").Value * Cells(r, "E").Value
+    Next r
+End Sub
+
+Sub MarkLowStock(ByVal lastRow As Long, ByVal minQty As Long)
+    Dim r As Long
+    For r = 2 To lastRow
+        If Cells(r, "D").Value &lt; minQty Then
+            Cells(r, "D").Interior.Color = RGB(255, 199, 206)
+        Else
+            Cells(r, "D").Interior.ColorIndex = xlNone
+        End If
+    Next r
+End Sub</pre>
+<h4>Результат на листе «Склад»</h4>
+<div class="scroll"><table class="xl">
+<tr><th>Код</th><th>Наименование</th><th>Категория</th><th>Количество</th><th>Цена</th><th>Сумма</th></tr>
+<tr><td class="n">1001</td><td>Бумага А4</td><td>Бумага</td><td class="n">45</td><td class="n">2 500</td><td class="n">112 500</td></tr>
+<tr><td class="n">1002</td><td>Ручка синяя</td><td>Письменные</td><td class="n bad">8</td><td class="n">150</td><td class="n">1 200</td></tr>
+<tr><td class="n">1003</td><td>Степлер</td><td>Офис</td><td class="n">12</td><td class="n">1 800</td><td class="n">21 600</td></tr>
+<tr><td class="n">1004</td><td>Скрепки 28 мм</td><td>Офис</td><td class="n bad">6</td><td class="n">300</td><td class="n">1 800</td></tr>
+<tr><td class="n">1005</td><td>Тетрадь 48 л</td><td>Бумага</td><td class="n">30</td><td class="n">400</td><td class="n">12 000</td></tr>
+</table></div>
+<h4>Проверка по цели</h4>
+<div class="scroll"><table>
+<thead><tr><th>Требование из цели</th><th>Как проверено</th><th>Итог</th></tr></thead>
+<tr><td>Суммы посчитаны для всех строк</td><td>Ручной пересчёт строки 1003: 12 × 1 800 = 21 600</td><td class="ok">Выполнено</td></tr>
+<tr><td>Отмечены остатки меньше 10</td><td>Закрашены строки 1002 и 1004, остальные без заливки</td><td class="ok">Выполнено</td></tr>
+<tr><td>Работает на пустом листе</td><td>Появляется сообщение «На листе нет данных», ошибки нет</td><td class="ok">Выполнено</td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Цель задаёт критерий готовности программы, а задачи определяют её структуру. Когда каждая задача оформлена отдельной процедурой, код легче читать, проверять и менять: например, порог «10 штук» передаётся параметром и меняется в одном месте.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Какая задача из цели решается строкой <code>lastRow = Cells(Rows.Count, "A").End(xlUp).Row</code>?</li><li>Зачем порог «10 штук» передаётся в <code>MarkLowStock</code> параметром?</li><li>Что делает <code>Exit Sub</code> в процедуре <code>ProcessStock</code> и какое требование он выполняет?</li><li>Как проверить, что цель макроса достигнута?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 14 ============ -->
+<section class="tab" id="t14" data-short="Цель отчёта VBA" data-title="Постановка цели для автоматизации отчёта — работа в программе VBA" hidden>
+<h2>Постановка цели для автоматизации отчёта</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 14</span></div>
+<div class="goal"><b>Цель работы:</b> вынести числа из цели отчёта на лист «Параметры» и научить макрос самому проверять, достигнута ли цель, после каждого запуска.</div>
+<h3>Цель и параметры</h3>
+<p>Цель: <i>отчёт «Стоимость по категориям» строится за одно нажатие не дольше заданного времени, итог совпадает с суммой столбца F, а число позиций с малым остатком видно сразу.</i> Числа из цели не зашиваются в код, а лежат на листе — их может менять пользователь.</p>
+<div class="scroll"><table class="xl">
+<tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Порог малого остатка, шт.</td><td class="n">10</td></tr>
+<tr><td>Допустимое время, с</td><td class="n">10</td></tr>
+</table></div>
+<h3>Код</h3>
+<pre class="vba" data-f="modGoalReport">Option Explicit
+
+Sub CategoryReport()
+    Dim t As Double, src As Worksheet, rep As Worksheet, cats As Object, k As Variant
+    Dim minQty As Long, maxSec As Double, r As Long, out As Long, low As Long
+    Dim repTotal As Currency, srcTotal As Currency
+
+    t = Timer
+    minQty = Worksheets("Параметры").Range("B1").Value
+    maxSec = Worksheets("Параметры").Range("B2").Value
+    Set src = Worksheets("Склад")
+    Set cats = CreateObject("Scripting.Dictionary")
+
+    For r = 2 To src.Cells(src.Rows.Count, "A").End(xlUp).Row
+        cats(src.Cells(r, "C").Value) = cats(src.Cells(r, "C").Value) + src.Cells(r, "F").Value
+        srcTotal = srcTotal + src.Cells(r, "F").Value
+        If src.Cells(r, "D").Value &lt; minQty Then low = low + 1
+    Next r
+
+    Set rep = Worksheets("Отчёт")
+    rep.Cells.Clear
+    rep.Range("A1:B1").Value = Array("Категория", "Стоимость, тг")
+    out = 2
+    For Each k In cats.Keys
+        rep.Cells(out, 1).Value = k
+        rep.Cells(out, 2).Value = cats(k)
+        repTotal = repTotal + cats(k)
+        out = out + 1
+    Next k
+    rep.Cells(out, 1).Value = "Итого"
+    rep.Cells(out, 2).Value = repTotal
+    rep.Cells(out + 1, 1).Value = "Позиций с остатком &lt; " &amp; minQty
+    rep.Cells(out + 1, 2).Value = low
+
+    ' самопроверка по критериям цели
+    rep.Range("D1:F1").Value = Array("Критерий цели", "Факт", "Итог")
+    rep.Range("D2:E2").Value = Array("Итог = сумма столбца F", repTotal &amp; " = " &amp; srcTotal)
+    rep.Range("F2").Value = IIf(repTotal = srcTotal, "выполнено", "НЕ выполнено")
+    rep.Range("D3:E3").Value = Array("Время не больше " &amp; maxSec &amp; " с", Format(Timer - t, "0.00") &amp; " с")
+    rep.Range("F3").Value = IIf(Timer - t &lt;= maxSec, "выполнено", "НЕ выполнено")
+    rep.Columns("A:F").AutoFit
+End Sub</pre>
+<h4>Результат на листе «Отчёт»</h4>
+<div class="scroll"><table class="xl">
+<tr><th>Категория</th><th>Стоимость, тг</th><th></th><th>Критерий цели</th><th>Факт</th><th>Итог</th></tr>
+<tr><td>Бумага</td><td class="n">124 500</td><td></td><td>Итог = сумма столбца F</td><td>149100 = 149100</td><td class="ok">выполнено</td></tr>
+<tr><td>Письменные</td><td class="n">1 200</td><td></td><td>Время не больше 10 с</td><td>0,02 с</td><td class="ok">выполнено</td></tr>
+<tr><td>Офис</td><td class="n">23 400</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Итого</td><td class="n">149 100</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Позиций с остатком &lt; 10</td><td class="n">2</td><td></td><td></td><td></td><td></td></tr>
+</table></div>
+<p>Время зависит от компьютера; на учебной таблице из пяти строк это доли секунды.</p>
+<h3>Вывод</h3>
+<p>Когда числа из цели хранятся в параметрах, а проверка критериев встроена в макрос, достижение цели видно после каждого запуска, а не только при сдаче работы. Если пользователь изменит порог на листе «Параметры», код править не нужно.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Почему порог и допустимое время вынесены на отдельный лист?</li><li>Какие критерии цели проверяет макрос сам?</li><li>Как замеряется время работы макроса?</li><li>Что покажет отчёт, если в одной из строк сумма F посчитана неверно вручную?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 15 ============ -->
+<section class="tab" id="t15" data-short="Переменные" data-title="Время жизни и область действия переменных в VBA" hidden>
+<h2>Время жизни и область действия переменных в VBA</h2>
+<div class="meta"><span class="chip">Работа на ПК</span><span class="chip gray">Тема 15</span></div>
+<div class="goal"><b>Цель работы:</b> на опыте увидеть, где переменная доступна (область действия) и как долго она хранит значение (время жизни), и выбрать правильное объявление для счётчика накладных склада.</div>
+
+<h3>Теория</h3>
+<div class="scroll"><table>
+<thead><tr><th>Объявление</th><th>Где пишется</th><th>Область действия</th><th>Время жизни</th></tr></thead>
+<tr><td><code>Dim x</code></td><td>внутри процедуры</td><td>только эта процедура</td><td>до <code>End Sub</code></td></tr>
+<tr><td><code>Static x</code></td><td>внутри процедуры</td><td>только эта процедура</td><td>пока открыт проект; значение сохраняется между вызовами</td></tr>
+<tr><td><code>Dim x</code> / <code>Private x</code></td><td>вверху модуля</td><td>все процедуры модуля</td><td>пока открыт проект</td></tr>
+<tr><td><code>Public x</code></td><td>вверху стандартного модуля</td><td>все модули проекта</td><td>пока открыт проект</td></tr>
+<tr><td><code>Const</code></td><td>в процедуре или модуле</td><td>по тем же правилам</td><td>не меняется</td></tr>
+</table></div>
+<p>«Пока открыт проект» значит: до закрытия книги, до нажатия кнопки «Сброс» (квадрат на панели редактора), до изменения кода модуля или до ошибки, после которой выбрано «End». После этого все переменные обнуляются.</p>
+<p>Строка <code>Option Explicit</code> в начале модуля заставляет объявлять каждую переменную. Без неё опечатка <code>totl</code> вместо <code>total</code> молча создаёт новую пустую переменную.</p>
+
+<h3>Практика 1. Сравнение Dim, Static и переменной модуля</h3>
+<pre class="vba" data-f="Module6">Option Explicit
+Private mRuns As Long          ' уровень модуля
+
+Sub CountDim()
+    Dim n As Long
+    n = n + 1
+    Debug.Print "Dim:", n
+End Sub
+
+Sub CountStatic()
+    Static n As Long
+    n = n + 1
+    Debug.Print "Static:", n
+End Sub
+
+Sub CountModule()
+    mRuns = mRuns + 1
+    Debug.Print "Модуль:", mRuns
+End Sub</pre>
+<p>Каждую процедуру запустили по три раза (окно Immediate — <code>Ctrl + G</code>), затем нажали «Сброс» и запустили ещё раз.</p>
+<div class="scroll"><table class="xl">
+<tr><th>Процедура</th><th>Запуск 1</th><th>Запуск 2</th><th>Запуск 3</th><th>После «Сброс»</th></tr>
+<tr><td>CountDim</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><td>CountStatic</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">1</td></tr>
+<tr><td>CountModule</td><td class="n">1</td><td class="n">2</td><td class="n">3</td><td class="n">1</td></tr>
+</table></div>
+
+<h3>Практика 2. Номер накладной и общая настройка</h3>
+<p>Номер накладной должен расти при каждом вызове, но храниться между сеансами — поэтому окончательное значение пишется в ячейку, а переменные используются только во время работы.</p>
+<pre class="vba" data-f="modSettings — общий для проекта">Option Explicit
+Public Const STORE_NAME As String = "Склад канцтоваров"
+Public gOperator As String          ' кто работает, видна во всех модулях</pre>
+<pre class="vba" data-f="modInvoice">Option Explicit
+
+Function NextInvoice() As Long
+    Static lastNo As Long
+    If lastNo = 0 Then lastNo = Worksheets("Настройки").Range("B1").Value
+    lastNo = lastNo + 1
+    Worksheets("Настройки").Range("B1").Value = lastNo   ' сохраняем в книге
+    NextInvoice = lastNo
+End Function
+
+Sub MakeInvoice()
+    If gOperator = "" Then gOperator = InputBox("Оператор:")
+    MsgBox STORE_NAME &amp; vbCrLf &amp; "Накладная № " &amp; NextInvoice() &amp; vbCrLf &amp; "Оператор: " &amp; gOperator
+End Sub</pre>
+<h3>Вывод</h3>
+<p>Переменную стоит объявлять с самой узкой областью действия, которой достаточно для задачи: так меньше случайных изменений из других процедур. <code>Static</code> и переменные модуля живут до сброса проекта, поэтому данные, которые нужны после закрытия книги, надо сохранять на лист.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Чем область действия отличается от времени жизни?</li><li>Что выведет <code>CountStatic</code> при четвёртом запуске без сброса?</li><li>Где объявляется <code>Public</code>-переменная?</li><li>Какие действия обнуляют переменные уровня модуля?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 16 ============ -->
+<section class="tab" id="t16" data-short="Данные" data-title="Организация хранения и обработки данных средствами VBA" hidden>
+<h2>Организация хранения и обработки данных средствами VBA</h2>
+<div class="meta"><span class="chip">Работа на ПК</span><span class="chip gray">Тема 16</span></div>
+<div class="goal"><b>Цель работы:</b> сравнить способы хранения данных в VBA и посчитать стоимость остатков по каждой категории склада, обрабатывая данные в памяти, а не ячейка за ячейкой.</div>
+
+<h3>Где хранить данные</h3>
+<div class="scroll"><table>
+<thead><tr><th>Способ</th><th>Пример</th><th>Плюсы</th><th>Минусы</th></tr></thead>
+<tr><td>Ячейки листа</td><td><code>Cells(r, 4).Value</code></td><td>видны пользователю, сохраняются в файле</td><td>медленно при тысячах обращений</td></tr>
+<tr><td>Переменная</td><td><code>Dim qty As Long</code></td><td>быстро, строгий тип</td><td>одно значение</td></tr>
+<tr><td>Статический массив</td><td><code>Dim m(1 To 12) As Currency</code></td><td>много значений одного типа</td><td>размер задан заранее</td></tr>
+<tr><td>Динамический массив</td><td><code>ReDim Preserve a(1 To n)</code></td><td>размер меняется при работе</td><td>Preserve меняет только последнюю размерность</td></tr>
+<tr><td>Массив из диапазона</td><td><code>data = Range("A2:F6").Value</code></td><td>весь диапазон за одно чтение</td><td>двумерный, индексы с 1</td></tr>
+<tr><td>Collection</td><td><code>col.Add item, key</code></td><td>произвольные объекты, доступ по ключу</td><td>нельзя изменить элемент на месте</td></tr>
+<tr><td>Dictionary</td><td><code>d(key) = d(key) + x</code></td><td>быстрый поиск, проверка <code>Exists</code></td><td>нужна библиотека Scripting Runtime или CreateObject</td></tr>
+<tr><td>Пользовательский тип</td><td><code>Type StockItem</code></td><td>одна запись из разных полей</td><td>объявляется на уровне модуля</td></tr>
+</table></div>
+
+<h3>Пользовательский тип для записи склада</h3>
+<pre class="vba" data-f="Module5 — объявление типа (вверху модуля)">Type StockItem
+    Code As Long
+    Name As String
+    Category As String
+    Qty As Long
+    Price As Currency
+End Type
+
+Sub ShowFirstItem()
+    Dim it As StockItem
+    With Worksheets("Склад")
+        it.Code = .Range("A2").Value
+        it.Name = .Range("B2").Value
+        it.Category = .Range("C2").Value
+        it.Qty = .Range("D2").Value
+        it.Price = .Range("E2").Value
+    End With
+    MsgBox it.Name &amp; ": " &amp; it.Qty &amp; " шт. на " &amp; it.Qty * it.Price &amp; " тг"
+End Sub</pre>
+
+<h3>Практика: итоги по категориям через массив и словарь</h3>
+<ol class="steps">
+<li>Прочитать таблицу «Склад» в массив одной командой.</li>
+<li>Пройти массив циклом и накопить суммы в словаре: ключ — категория, значение — стоимость.</li>
+<li>Вывести словарь в столбцы H:I и отсортировать итог по убыванию.</li>
+</ol>
+<pre class="vba" data-f="Module5 — массив + Dictionary">Sub CategoryTotals()
+    Dim ws As Worksheet, data As Variant
+    Dim totals As Object, i As Long, r As Long, k As Variant
+
+    Set ws = Worksheets("Склад")
+    data = ws.Range("A2:F" &amp; ws.Cells(ws.Rows.Count, "A").End(xlUp).Row).Value
+    Set totals = CreateObject("Scripting.Dictionary")
+
+    For i = 1 To UBound(data, 1)
+        k = data(i, 3)                                   ' категория
+        totals(k) = totals(k) + data(i, 4) * data(i, 5)  ' количество × цена
+    Next i
+
+    ws.Range("H1:I1").Value = Array("Категория", "Стоимость")
+    r = 2
+    For Each k In totals.Keys
+        ws.Cells(r, "H").Value = k
+        ws.Cells(r, "I").Value = totals(k)
+        r = r + 1
+    Next k
+    ws.Range("H1:I" &amp; r - 1).Sort Key1:=ws.Range("I1"), Order1:=xlDescending, Header:=xlYes
+End Sub</pre>
+<h4>Результат в столбцах H:I</h4>
+<div class="scroll"><table class="xl">
+<tr><th>Категория</th><th>Стоимость</th></tr>
+<tr><td>Бумага</td><td class="n">124 500</td></tr>
+<tr><td>Офис</td><td class="n">23 400</td></tr>
+<tr><td>Письменные</td><td class="n">1 200</td></tr>
+</table></div>
+<p>Проверка: Бумага = 112 500 + 12 000; Офис = 21 600 + 1 800. Если в словаре ещё нет ключа, обращение <code>totals(k)</code> создаёт его с пустым значением, а пустое значение плюс число даёт число — поэтому отдельная проверка <code>Exists</code> здесь не нужна.</p>
+<h3>Вывод</h3>
+<p>Для больших таблиц быстрее один раз прочитать диапазон в массив, обработать его в памяти и записать результат обратно. Словарь удобен для группировки по ключу, пользовательский тип — для хранения одной записи из нескольких полей.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Почему чтение диапазона в массив быстрее, чем обращение к каждой ячейке?</li><li>Чем отличается <code>ReDim</code> от <code>ReDim Preserve</code>?</li><li>С какого индекса начинается массив, полученный из <code>Range.Value</code>?</li><li>Когда удобнее Dictionary, а когда массив?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 17 ============ -->
+<section class="tab" id="t17" data-short="Присваивание" data-title="Оператор присваивания и работа с выражениями в VBA" hidden>
+<h2>Оператор присваивания и работа с выражениями в VBA</h2>
+<div class="meta"><span class="chip">Работа на ПК</span><span class="chip gray">Тема 17</span></div>
+<div class="goal"><b>Цель работы:</b> научиться записывать значения в переменные и ячейки, строить арифметические, строковые и логические выражения и учитывать приоритет операций.</div>
+
+<h3>Теория</h3>
+<div class="two">
+<div>
+<p><b>Оператор присваивания</b> <code>=</code> вычисляет выражение справа и записывает результат в переменную или свойство слева: <code>total = qty * price</code>. Старое ключевое слово <code>Let</code> можно не писать.</p>
+<p>Для объектов (лист, диапазон, книга) используется <code>Set</code>: <code>Set ws = Worksheets("Склад")</code>. Без <code>Set</code> возникает ошибка 91.</p>
+<p>Один и тот же знак <code>=</code> в VBA означает и присваивание, и сравнение. Смысл зависит от места: в строке <code>ok = (a = b)</code> первый знак присваивает, второй сравнивает.</p>
+<h4>Виды выражений</h4>
+<ul>
+<li>арифметические: <code>+ - * / \ Mod ^</code>;</li>
+<li>строковые: склейка <code>&amp;</code>;</li>
+<li>сравнения: <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code>, <code>Like</code>;</li>
+<li>логические: <code>Not And Or</code>.</li>
+</ul>
+<p><code>\</code> — целочисленное деление, <code>Mod</code> — остаток. Для упаковок по 12 штук: <code>130 \ 12 = 10</code> коробок, <code>130 Mod 12 = 10</code> штук отдельно.</p>
+</div>
+<div class="box">
+<h4>Приоритет операций</h4>
+<div class="scroll"><table>
+<thead><tr><th class="n">#</th><th>Операция</th></tr></thead>
+<tr><td class="n">1</td><td><code>^</code> степень</td></tr>
+<tr><td class="n">2</td><td>унарный минус</td></tr>
+<tr><td class="n">3</td><td><code>*</code> <code>/</code></td></tr>
+<tr><td class="n">4</td><td><code>\</code> целое деление</td></tr>
+<tr><td class="n">5</td><td><code>Mod</code></td></tr>
+<tr><td class="n">6</td><td><code>+</code> <code>-</code></td></tr>
+<tr><td class="n">7</td><td><code>&amp;</code></td></tr>
+<tr><td class="n">8</td><td>сравнения</td></tr>
+<tr><td class="n">9</td><td><code>Not</code>, затем <code>And</code>, затем <code>Or</code></td></tr>
+</table></div>
+<p style="font-size:14px;margin-bottom:0">Скобки меняют порядок: <code>2 + 3 * 4 = 14</code>, а <code>(2 + 3) * 4 = 20</code>.</p>
+</div>
+</div>
+
+<h3>Практика: расчёт цены партии</h3>
+<p>На листе «Расчёт» в B2 — закупочная цена, в B3 — количество. Макрос вычисляет цену продажи с наценкой 25 %, скидку 5 % для партии от 100 шт., число коробок по 12 шт. и итоговую строку.</p>
+<pre class="vba" data-f="Module4 — выражения">Option Explicit
+
+Sub PriceCalc()
+    Dim ws As Worksheet
+    Dim cost As Currency, price As Currency, total As Currency
+    Dim qty As Long, boxes As Long, rest As Long
+    Dim markup As Double, discount As Double
+    Dim bigOrder As Boolean, note As String
+
+    Set ws = Worksheets("Расчёт")        ' Set: присваивание объекта
+    cost = ws.Range("B2").Value          ' закупочная цена
+    qty = ws.Range("B3").Value           ' количество, шт.
+
+    markup = 0.25
+    discount = IIf(qty &gt;= 100, 0.05, 0)
+
+    price = Round(cost * (1 + markup), 2)
+    total = price * qty * (1 - discount)
+    boxes = qty \ 12                     ' полные коробки
+    rest = qty Mod 12                    ' штук сверх коробок
+    bigOrder = (total &gt; 100000) And (discount &gt; 0)
+    note = "Партия " &amp; qty &amp; " шт.: " &amp; boxes &amp; " кор. + " &amp; rest &amp; " шт."
+
+    ws.Range("B5").Value = price
+    ws.Range("B6").Value = total
+    ws.Range("B7").Value = boxes
+    ws.Range("B8").Value = rest
+    ws.Range("B9").Value = bigOrder
+    ws.Range("B10").Value = note
+End Sub</pre>
+<h4>Результат при цене 850 ₸ и количестве 130 шт.</h4>
+<div class="scroll"><table class="xl">
+<tr><th>Показатель</th><th>Значение</th><th>Выражение</th></tr>
+<tr><td>Закупочная цена</td><td class="n">850</td><td>ввод</td></tr>
+<tr><td>Количество</td><td class="n">130</td><td>ввод</td></tr>
+<tr><td>Цена продажи</td><td class="n">1 062,50</td><td>850 × 1,25</td></tr>
+<tr><td>Итого со скидкой</td><td class="n">131 218,75</td><td>1 062,5 × 130 × 0,95</td></tr>
+<tr><td>Коробок</td><td class="n">10</td><td>130 \ 12</td></tr>
+<tr><td>Штук отдельно</td><td class="n">10</td><td>130 Mod 12</td></tr>
+<tr><td>Крупный заказ</td><td class="ok">ИСТИНА</td><td>131 218,75 &gt; 100 000 And 0,05 &gt; 0</td></tr>
+<tr><td>Строка</td><td>Партия 130 шт.: 10 кор. + 10 шт.</td><td>склейка &amp;</td></tr>
+</table></div>
+<h3>Типичные ошибки</h3>
+<div class="scroll"><table>
+<thead><tr><th>Ошибка</th><th>Почему</th><th>Как правильно</th></tr></thead>
+<tr><td><code>ws = Worksheets(1)</code></td><td>объекту нужен Set</td><td><code>Set ws = Worksheets(1)</code></td></tr>
+<tr><td><code>s = "Итого: " + 5</code></td><td><code>+</code> пытается сложить числа</td><td><code>s = "Итого: " &amp; 5</code></td></tr>
+<tr><td><code>x = 7 / 2</code> в Integer</td><td>3,5 округлится до 4</td><td><code>x = 7 \ 2</code> или тип Double</td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Присваивание переносит результат выражения в переменную или ячейку. Чтобы выражение считало правильно, нужно помнить приоритет операций, разницу между <code>/</code> и <code>\</code>, склеивать строки через <code>&amp;</code> и использовать <code>Set</code> для объектов.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Когда при присваивании обязателен <code>Set</code>?</li><li>Чем отличаются операции <code>/</code>, <code>\</code> и <code>Mod</code>?</li><li>Почему строки лучше склеивать через <code>&amp;</code>, а не через <code>+</code>?</li><li>Что получится: <code>10 - 2 ^ 2 * 2</code>?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 18 ============ -->
+<section class="tab" id="t18" data-short="Select Case" data-title="Организация множественного выбора с помощью Select Case" hidden>
+<h2>Организация множественного выбора с помощью Select Case</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 18</span></div>
+<div class="goal"><b>Цель работы:</b> с помощью <code>Select Case</code> назначить каждому товару зону хранения по категории и уровень запаса по количеству.</div>
+<h3>Теория</h3>
+<div class="two">
+<div>
+<p>Конструкция <code>Select Case</code> один раз вычисляет выражение и сравнивает его по очереди с ветками <code>Case</code>. Выполняется первая подходящая ветка, остальные пропускаются. Если не подошла ни одна — выполняется <code>Case Else</code>.</p>
+<p>По сравнению с цепочкой <code>If … ElseIf</code> код короче и читается как таблица: значение — действие.</p>
+</div>
+<div class="box">
+<h4>Формы условия в Case</h4>
+<div class="scroll"><table>
+<tr><td><code>Case 0</code></td><td>одно значение</td></tr>
+<tr><td><code>Case "Письменные", "Офис"</code></td><td>список</td></tr>
+<tr><td><code>Case 1 To 9</code></td><td>диапазон</td></tr>
+<tr><td><code>Case Is &gt;= 40</code></td><td>сравнение</td></tr>
+<tr><td><code>Case Else</code></td><td>всё остальное</td></tr>
+</table></div>
+</div>
+</div>
+<h3>Код</h3>
+<pre class="vba" data-f="modZones">Option Explicit
+
+Function ZoneOf(ByVal category As String) As String
+    Select Case category
+        Case "Бумага":             ZoneOf = "Стеллаж A"
+        Case "Письменные", "Офис": ZoneOf = "Стеллаж B"
+        Case Else:                 ZoneOf = "Приёмка — уточнить"
+    End Select
+End Function
+
+Function StockLevel(ByVal qty As Long) As String
+    Select Case qty
+        Case Is &lt; 0:    StockLevel = "ошибка"
+        Case 0:         StockLevel = "нет"
+        Case 1 To 9:    StockLevel = "мало"
+        Case 10 To 39:  StockLevel = "норма"
+        Case Else:      StockLevel = "избыток"
+    End Select
+End Function
+
+Sub FillZones()
+    Dim r As Long
+    With Worksheets("Склад")
+        .Range("G1:H1").Value = Array("Зона", "Уровень")
+        For r = 2 To .Cells(.Rows.Count, "A").End(xlUp).Row
+            .Cells(r, "G").Value = ZoneOf(.Cells(r, "C").Value)
+            .Cells(r, "H").Value = StockLevel(.Cells(r, "D").Value)
+        Next r
+    End With
+End Sub</pre>
+<h4>Результат</h4>
+<div class="scroll"><table class="xl">
+<tr><th>Код</th><th>Наименование</th><th>Категория</th><th>Количество</th><th>Зона</th><th>Уровень</th></tr>
+<tr><td class="n">1001</td><td>Бумага А4</td><td>Бумага</td><td class="n">45</td><td>Стеллаж A</td><td>избыток</td></tr>
+<tr><td class="n">1002</td><td>Ручка синяя</td><td>Письменные</td><td class="n">8</td><td>Стеллаж B</td><td class="bad">мало</td></tr>
+<tr><td class="n">1003</td><td>Степлер</td><td>Офис</td><td class="n">12</td><td>Стеллаж B</td><td>норма</td></tr>
+<tr><td class="n">1004</td><td>Скрепки 28 мм</td><td>Офис</td><td class="n">6</td><td>Стеллаж B</td><td class="bad">мало</td></tr>
+<tr><td class="n">1005</td><td>Тетрадь 48 л</td><td>Бумага</td><td class="n">30</td><td>Стеллаж A</td><td>норма</td></tr>
+</table></div>
+<p>Для наглядности здесь показаны столбцы A–D и новые G–H; столбцы цены и суммы скрыты.</p>
+<h3>Вывод</h3>
+<p><code>Select Case</code> удобен, когда одно значение нужно разнести по нескольким группам: списки и диапазоны записываются прямо в ветках. Порядок веток важен: срабатывает первая подходящая, поэтому проверка ошибки (<code>Case Is &lt; 0</code>) стоит первой.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Сколько веток <code>Case</code> выполняется, если подходят несколько?</li><li>Как в одной ветке перечислить несколько значений?</li><li>Как записать условие «от 10 до 39 включительно»?</li><li>Перепишите <code>StockLevel</code> через <code>If … ElseIf</code>. Какой вариант короче?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 19 ============ -->
+<section class="tab" id="t19" data-short="Циклы" data-title="Управление выполнением и досрочное завершение циклов в VBA" hidden>
+<h2>Управление выполнением и досрочное завершение циклов в VBA</h2>
+<div class="meta"><span class="chip">СРС</span><span class="chip gray">Тема 19</span></div>
+<div class="goal"><b>Цель:</b> изучить виды циклов VBA и способы выйти из цикла раньше, чем закончатся все повторения: при находке, ошибке или превышении лимита.</div>
+
+<h3>Виды циклов</h3>
+<div class="scroll"><table>
+<thead><tr><th>Цикл</th><th>Когда использовать</th><th>Досрочный выход</th></tr></thead>
+<tr><td><code>For i = 1 To n … Next i</code></td><td>число повторений известно</td><td><code>Exit For</code></td></tr>
+<tr><td><code>For Each x In коллекция … Next x</code></td><td>перебор листов, ячеек диапазона</td><td><code>Exit For</code></td></tr>
+<tr><td><code>Do While условие … Loop</code></td><td>повторять, пока условие истинно; проверка до тела</td><td><code>Exit Do</code></td></tr>
+<tr><td><code>Do Until условие … Loop</code></td><td>повторять, пока условие не станет истинным</td><td><code>Exit Do</code></td></tr>
+<tr><td><code>Do … Loop While / Until</code></td><td>тело выполняется хотя бы один раз</td><td><code>Exit Do</code></td></tr>
+<tr><td>любой цикл в процедуре</td><td>дальнейшая работа не нужна</td><td><code>Exit Sub</code>, <code>Exit Function</code></td></tr>
+</table></div>
+
+<h3>Как управлять выполнением</h3>
+<div class="two">
+<div>
+<p><b>Exit For и Exit Do</b> немедленно передают управление на строку после <code>Next</code> или <code>Loop</code>. Значение счётчика при этом сохраняется, поэтому после выхода по нему можно узнать, на какой строке остановились.</p>
+<p><b>Флаг</b> — логическая переменная, которая запоминает причину выхода. Она нужна, когда после цикла надо отличить «нашли» от «просто закончились данные».</p>
+<p><b>Страховочный счётчик</b> защищает от бесконечного цикла в <code>Do … Loop</code>: если условие выхода по ошибке никогда не выполнится, цикл всё равно остановится.</p>
+<p><b>Прерывание вручную</b>: <code>Esc</code> или <code>Ctrl + Break</code> останавливают макрос. Свойство <code>Application.EnableCancelKey</code> задаёт, что при этом произойдёт, а <code>DoEvents</code> в длинном цикле позволяет Excel реагировать на нажатия.</p>
+</div>
+<div class="box">
+<h4>Чего избегать</h4>
+<ul>
+<li>Изменять счётчик <code>For</code> внутри тела цикла.</li>
+<li>Писать <code>Do While True</code> без <code>Exit Do</code>.</li>
+<li>Использовать <code>GoTo</code> для выхода из цикла: есть <code>Exit</code>.</li>
+<li>Удалять строки в цикле сверху вниз — идти нужно снизу вверх: <code>For r = last To 2 Step -1</code>.</li>
+</ul>
+</div>
+</div>
+
+<h3>Задание 1. Найти первый товар с нулевым остатком</h3>
+<pre class="vba" data-f="Module3 — Exit For и флаг">Sub FindFirstZero()
+    Dim r As Long, found As Boolean
+    For r = 2 To 10000
+        If IsEmpty(Cells(r, "A")) Then Exit For        ' данные закончились
+        If Cells(r, "D").Value = 0 Then
+            found = True
+            Exit For                                     ' нашли, дальше не ищем
+        End If
+    Next r
+
+    If found Then
+        Cells(r, "A").Resize(1, 6).Select
+        MsgBox "Нет в наличии: " &amp; Cells(r, "B").Value &amp; " (строка " &amp; r &amp; ")"
+    Else
+        MsgBox "Все товары есть на складе"
+    End If
+End Sub</pre>
+
+<h3>Задание 2. Собрать заказ в пределах бюджета</h3>
+<pre class="vba" data-f="Module3 — Exit Do и страховка">Sub OrderWithinBudget()
+    Const BUDGET As Currency = 50000
+    Const MAX_STEPS As Long = 100000
+    Dim r As Long, total As Currency, steps As Long
+
+    r = 2
+    Do Until IsEmpty(Cells(r, "A"))
+        steps = steps + 1
+        If steps &gt; MAX_STEPS Then Exit Do                 ' защита от зацикливания
+        If total + Cells(r, "F").Value &gt; BUDGET Then Exit Do
+        total = total + Cells(r, "F").Value
+        r = r + 1
+    Loop
+
+    MsgBox "Позиций в заказе: " &amp; (r - 2) &amp; vbCrLf &amp; "Сумма: " &amp; total &amp; " тг"
+End Sub</pre>
+<p>Если лист отсортирован по сумме по возрастанию, в заказ попадают позиции 1 200 + 1 800 + 12 000 + 21 600 = 36 600 ₸. Следующая (112 500 ₸) уже превышает бюджет, и срабатывает <code>Exit Do</code>.</p>
+
+<h3>Задание 3. Удалить строки с нулевым остатком</h3>
+<pre class="vba" data-f="Module3 — обратный цикл">Sub DeleteEmptyStock()
+    Dim r As Long
+    For r = Cells(Rows.Count, "A").End(xlUp).Row To 2 Step -1
+        If Cells(r, "D").Value = 0 Then Rows(r).Delete
+    Next r
+End Sub</pre>
+
+<h3>Вывод</h3>
+<p>Выбор цикла зависит от того, известно ли число повторений заранее. Операторы <code>Exit For</code>, <code>Exit Do</code> и <code>Exit Sub</code> позволяют не выполнять лишнюю работу, а флаг и страховочный счётчик делают поведение цикла предсказуемым даже при ошибках в данных.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Чем <code>Do While … Loop</code> отличается от <code>Do … Loop While</code>?</li><li>Куда передаётся управление после <code>Exit For</code>?</li><li>Зачем нужен флаг <code>found</code> в задании 1?</li><li>Почему строки удаляют циклом снизу вверх?</li><li>Как остановить зависший макрос?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 20 ============ -->
+<section class="tab" id="t20" data-short="Эссе" data-title="Разработка алгоритмов решения задач с повторяющимися действиями" hidden>
+<h2>Разработка алгоритмов решения задач с повторяющимися действиями</h2>
+<div class="meta"><span class="chip">Эссе</span><span class="chip gray">Тема 20</span></div>
+<article class="essay">
+<h3 style="margin-top:0">Сто одинаковых строк: зачем алгоритму повторение</h3>
+<p class="lead">Эссе Липского Леонида, группа 2 ПВТ 25-2</p>
+<p>Когда я впервые открыл складскую таблицу на несколько сотен строк, задача казалась простой: в каждой строке умножить количество на цену и отметить товары, которые заканчиваются. Простой она остаётся до тех пор, пока не начинаешь делать её руками. На тридцатой строке внимание рассеивается, на пятидесятой появляется первая ошибка. Именно здесь становится понятно, зачем в программировании существуют алгоритмы с повторяющимися действиями.</p>
+<p>Повторение — не недостаток задачи, а подсказка. Если одно и то же действие нужно выполнить много раз, его можно описать один раз и поручить компьютеру. Человек устаёт и ошибается, а цикл выполняет сотое повторение так же точно, как первое. Поэтому первый шаг разработки такого алгоритма — увидеть в задаче повторяющееся ядро: что именно делается с каждой строкой, каждым товаром, каждым числом.</p>
+<p>Второй шаг — решить, сколько раз повторять. Здесь VBA даёт выбор. Если число повторений известно заранее, например от второй до последней заполненной строки, удобен цикл For…Next. Если повторять нужно, пока выполняется условие, — пока не встретится пустая ячейка или пока сумма не превысит бюджет, — лучше подходит Do While или Do Until. Для перебора элементов коллекции, например всех листов книги, есть For Each. Выбор цикла — не дело вкуса: подходящая конструкция делает код короче и понятнее.</p>
+<p>Третий шаг, о котором часто забывают новички, — условие выхода. Цикл без надёжного условия завершения превращается в зависшую программу. Я взял за правило: прежде чем писать тело цикла, ответить на вопрос «когда он остановится?». Иногда ответов несколько: данные закончились, нужный товар найден, превышен лимит. Для таких случаев есть операторы Exit For и Exit Do, а для страховки — счётчик шагов.</p>
+<p>Наконец, алгоритм нужно проверить на граничных случаях: пустая таблица, одна строка, строка с ошибочными данными. Именно на таких примерах видно, продуман ли алгоритм или он просто «работает на моём файле».</p>
+<p>Разработка алгоритмов с повторением учит важной вещи: думать не о конкретной строке, а о правиле, которое подходит для всех строк сразу. Это и есть переход от ручной работы к программированию. Мой макрос для склада обрабатывает таблицу за доли секунды, но главная его ценность не в скорости, а в том, что результат каждый раз одинаково правильный.</p>
+</article>
+<h3>Схема рассуждения из эссе</h3>
+<div class="flow">
+<div><b>1. Ядро</b>что повторяется</div>
+<div><b>2. Сколько раз</b>For, Do или For Each</div>
+<div><b>3. Выход</b>когда остановиться</div>
+<div><b>4. Проверка</b>граничные случаи</div>
+</div>
+</section>
+
+<!-- ============ ТЕМА 21 ============ -->
+<section class="tab" id="t21" data-short="Требования к циклам" data-title="Формирование требований к разработке циклических алгоритмов" hidden>
+<h2>Формирование требований к разработке циклических алгоритмов</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 21</span></div>
+<div class="goal"><b>Цель работы:</b> сформулировать требования к циклу инвентаризации склада до написания кода и затем показать, какая строка кода выполняет каждое требование.</div>
+<h3>Требования к циклу</h3>
+<div class="scroll"><table>
+<thead><tr><th>Код</th><th>Вопрос</th><th>Требование</th></tr></thead>
+<tr><td>Ц-1</td><td>Что повторяется?</td><td>для каждого товара: прибавить количество и стоимость к итогам, посчитать нулевые остатки</td></tr>
+<tr><td>Ц-2</td><td>Откуда и докуда?</td><td>со строки 2 до последней заполненной; длина таблицы заранее неизвестна</td></tr>
+<tr><td>Ц-3</td><td>Когда закончить раньше?</td><td>пустой код — таблица закончилась</td></tr>
+<tr><td>Ц-4</td><td>Когда остановиться с ошибкой?</td><td>отрицательный остаток: сообщить строку и прекратить подсчёт</td></tr>
+<tr><td>Ц-5</td><td>Как не зациклиться?</td><td>не больше 100 000 строк</td></tr>
+<tr><td>Ц-6</td><td>Что, если данных нет?</td><td>ни одного повторения и сообщение «Склад пуст»</td></tr>
+<tr><td>Ц-7</td><td>Как не тормозить?</td><td>читать лист один раз в массив, а не обращаться к ячейке на каждом шаге</td></tr>
+</table></div>
+<h3>Код по требованиям</h3>
+<pre class="vba" data-f="modInventory">Option Explicit
+Const MAX_ROWS As Long = 100000                           ' Ц-5
+
+Sub Inventory()
+    Dim data As Variant, i As Long, n As Long
+    Dim totalQty As Long, totalSum As Currency, zero As Long
+
+    With Worksheets("Склад")
+        n = .Cells(.Rows.Count, "A").End(xlUp).Row - 1      ' Ц-2
+        If n &lt; 1 Then MsgBox "Склад пуст": Exit Sub           ' Ц-6
+        If n &gt; MAX_ROWS Then MsgBox "Слишком много строк": Exit Sub
+        data = .Range("A2:F" &amp; n + 1).Value                  ' Ц-7
+    End With
+
+    For i = 1 To n                                            ' Ц-1
+        If IsEmpty(data(i, 1)) Then Exit For                  ' Ц-3
+        If data(i, 4) &lt; 0 Then                                ' Ц-4
+            MsgBox "Отрицательный остаток в строке " &amp; i + 1 &amp; ". Подсчёт остановлен."
+            Exit Sub
+        End If
+        totalQty = totalQty + data(i, 4)
+        totalSum = totalSum + data(i, 4) * data(i, 5)
+        If data(i, 4) = 0 Then zero = zero + 1
+    Next i
+
+    MsgBox "Позиций: " &amp; i - 1 &amp; vbCrLf &amp; "Штук: " &amp; totalQty &amp; vbCrLf &amp; _
+           "Стоимость: " &amp; Format(totalSum, "#,##0") &amp; " тг" &amp; vbCrLf &amp; "Нулевых: " &amp; zero
+End Sub</pre>
+<h3>Проверка требований</h3>
+<div class="scroll"><table>
+<thead><tr><th>Требование</th><th>Опыт</th><th>Результат</th></tr></thead>
+<tr><td>Ц-1, Ц-2</td><td>обычная таблица из 5 товаров</td><td class="ok">Позиций 5, штук 101, стоимость 149 100 тг, нулевых 0</td></tr>
+<tr><td>Ц-3</td><td>очистили строку 4 целиком</td><td class="ok">подсчитаны только строки 2–3</td></tr>
+<tr><td>Ц-4</td><td>в D3 ввели −2</td><td class="ok">«Отрицательный остаток в строке 3»</td></tr>
+<tr><td>Ц-6</td><td>оставили только шапку</td><td class="ok">«Склад пуст», цикл не выполнялся</td></tr>
+</table></div>
+<h3>Вывод</h3>
+<p>Требования к циклу отвечают на одни и те же вопросы: что повторяется, где начало и конец, когда выйти досрочно и как не зациклиться. Если записать ответы до кода, каждому требованию соответствует одна-две строки, а проверка превращается в короткий список опытов.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Какие вопросы нужно задать перед написанием любого цикла?</li><li>Почему границу цикла не задают числом 6, а вычисляют?</li><li>Чем требование Ц-3 отличается от Ц-4?</li><li>Зачем читать данные в массив перед циклом?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 22 ============ -->
+<section class="tab" id="t22" data-short="Application" data-title="Управление средой Excel: программная работа с объектом Application" hidden>
+<h2>Управление средой Excel: программная работа с объектом Application</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 22</span></div>
+<div class="goal"><b>Цель работы:</b> ускорить пересчёт листа «Склад» настройками Excel, показать ход работы в строке состояния и гарантированно вернуть настройки после макроса, даже при ошибке.</div>
+<h3>Теория</h3>
+<p><code>Application</code> — сам Excel, вершина объектной модели. Через него макрос управляет поведением программы целиком.</p>
+<div class="scroll"><table>
+<thead><tr><th>Свойство или метод</th><th>Что делает</th><th>Когда нужно</th></tr></thead>
+<tr><td><code>ScreenUpdating</code></td><td>отключает перерисовку экрана</td><td>много изменений на листе</td></tr>
+<tr><td><code>Calculation</code></td><td>ручной или автоматический пересчёт формул</td><td>запись тысяч значений</td></tr>
+<tr><td><code>EnableEvents</code></td><td>отключает события книги и листов</td><td>чтобы макрос не запускал обработчики</td></tr>
+<tr><td><code>DisplayAlerts</code></td><td>отключает вопросы «Удалить лист?»</td><td>удаление и перезапись без диалога</td></tr>
+<tr><td><code>StatusBar</code></td><td>текст в строке состояния</td><td>показать ход работы</td></tr>
+<tr><td><code>InputBox(…, Type:=1)</code></td><td>окно ввода с проверкой типа</td><td>ввод числа</td></tr>
+<tr><td><code>WorksheetFunction</code></td><td>функции листа в коде</td><td>сумма, максимум, поиск</td></tr>
+<tr><td><code>Version</code>, <code>UserName</code></td><td>версия Excel, имя пользователя</td><td>журнал, проверка совместимости</td></tr>
+</table></div>
+<h3>Код</h3>
+<pre class="vba" data-f="modApp">Option Explicit
+Private oldCalc As XlCalculation
+
+Sub SpeedOn()
+    oldCalc = Application.Calculation               ' запомнить, как было
+    Application.ScreenUpdating = False
+    Application.EnableEvents = False
+    Application.Calculation = xlCalculationManual
+End Sub
+
+Sub SpeedOff()
+    Application.Calculation = oldCalc
+    Application.EnableEvents = True
+    Application.ScreenUpdating = True
+    Application.StatusBar = False
+End Sub
+
+Sub RecalcWithProgress()
+    Dim r As Long, last As Long, t As Double
+    t = Timer
+    SpeedOn
+    On Error GoTo Done                              ' при любой ошибке — вернуть настройки
+    With Worksheets("Склад")
+        last = .Cells(.Rows.Count, "A").End(xlUp).Row
+        For r = 2 To last
+            .Cells(r, "F").Value = .Cells(r, "D").Value * .Cells(r, "E").Value
+            If r Mod 100 = 0 Then Application.StatusBar = "Пересчёт: строка " &amp; r &amp; " из " &amp; last
+        Next r
+    End With
+Done:
+    SpeedOff
+    If Err.Number &lt;&gt; 0 Then MsgBox "Ошибка: " &amp; Err.Description
+    Debug.Print "Excel " &amp; Application.Version &amp; ", " &amp; Application.UserName &amp; _
+                ", время " &amp; Format(Timer - t, "0.00") &amp; " с"
+End Sub
+
+Sub DeleteOldReport()
+    Application.DisplayAlerts = False               ' без вопроса «Удалить лист?»
+    On Error Resume Next                            ' листа может не быть
+    Worksheets("Отчёт").Delete
+    On Error GoTo 0
+    Application.DisplayAlerts = True
+End Sub</pre>
+<h4>Как проверить</h4>
+<ol class="steps"><li>Скопировать строки склада вниз до 5 000 строк.</li><li>Запустить <code>RecalcWithProgress</code> и посмотреть время в окне Immediate (<code>Ctrl + G</code>).</li><li>Закомментировать вызов <code>SpeedOn</code>, запустить ещё раз и сравнить время на своём компьютере.</li><li>Ввести текст в D3 и запустить: появится сообщение об ошибке, а экран и события всё равно включатся обратно.</li></ol>
+<h3>Вывод</h3>
+<p>Настройки <code>Application</code> действуют на весь Excel, поэтому их меняют только на время работы макроса и обязательно возвращают. Конструкция «запомнить — изменить — вернуть в блоке, куда попадает и ошибка» защищает пользователя от выключенного экрана и ручного пересчёта после сбоя.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Зачем запоминать старое значение <code>Calculation</code>?</li><li>Что случится, если макрос упадёт после <code>ScreenUpdating = False</code> без обработки ошибок?</li><li>Для чего отключают <code>DisplayAlerts</code> при удалении листа?</li><li>Как вывести сообщение в строку состояния и как убрать его?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 23 ============ -->
+<section class="tab" id="t23" data-short="Worksheet" data-title="Объект Worksheet: управление рабочими листами Excel" hidden>
+<h2>Объект Worksheet: управление рабочими листами Excel</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 23</span></div>
+<div class="goal"><b>Цель работы:</b> разнести товары по отдельным листам категорий, сделать лист «Оглавление» со ссылками и защитить лист «Склад» от случайных правок.</div>
+<h3>Теория</h3>
+<div class="scroll"><table>
+<thead><tr><th>Код</th><th>Действие</th></tr></thead>
+<tr><td><code>Worksheets("Склад")</code>, <code>Worksheets(1)</code></td><td>лист по имени или номеру</td></tr>
+<tr><td><code>Worksheets.Add After:=…</code></td><td>новый лист после указанного</td></tr>
+<tr><td><code>ws.Name = "Офис"</code></td><td>переименовать (не длиннее 31 символа, без <code>/ \ ? * [ ]</code>)</td></tr>
+<tr><td><code>ws.Copy</code>, <code>ws.Move</code>, <code>ws.Delete</code></td><td>копировать, переместить, удалить</td></tr>
+<tr><td><code>ws.Tab.Color</code></td><td>цвет ярлычка</td></tr>
+<tr><td><code>ws.Visible = xlSheetVeryHidden</code></td><td>скрыть так, что лист не показать через меню</td></tr>
+<tr><td><code>ws.Protect</code> / <code>ws.Unprotect</code></td><td>защита листа паролем</td></tr>
+<tr><td><code>For Each ws In ThisWorkbook.Worksheets</code></td><td>перебор всех листов</td></tr>
+</table></div>
+<h3>Код</h3>
+<pre class="vba" data-f="modSheets">Option Explicit
+
+Function SheetExists(ByVal nm As String) As Boolean
+    Dim ws As Worksheet
+    For Each ws In ThisWorkbook.Worksheets
+        If ws.Name = nm Then SheetExists = True: Exit Function
+    Next ws
+End Function
+
+Sub SplitByCategory()
+    Dim src As Worksheet, ws As Worksheet, seen As Object
+    Dim r As Long, out As Long, cat As String
+    Set src = Worksheets("Склад")
+    Set seen = CreateObject("Scripting.Dictionary")
+    For r = 2 To src.Cells(src.Rows.Count, "A").End(xlUp).Row
+        cat = src.Cells(r, "C").Value
+        If Not seen.Exists(cat) Then                      ' первая встреча категории
+            If SheetExists(cat) Then
+                Set ws = Worksheets(cat)
+                ws.Cells.Clear                            ' повторный запуск без дублей
+            Else
+                Set ws = Worksheets.Add(After:=Worksheets(Worksheets.Count))
+                ws.Name = cat
+            End If
+            ws.Tab.Color = RGB(16, 124, 65)
+            src.Range("A1:F1").Copy ws.Range("A1")
+            seen.Add cat, True
+        End If
+        Set ws = Worksheets(cat)
+        out = ws.Cells(ws.Rows.Count, "A").End(xlUp).Row + 1
+        src.Range("A" &amp; r &amp; ":F" &amp; r).Copy ws.Range("A" &amp; out)
+    Next r
+    MakeContents
+    src.Activate
+End Sub
+
+Sub MakeContents()
+    Dim toc As Worksheet, ws As Worksheet, r As Long
+    If SheetExists("Оглавление") Then
+        Set toc = Worksheets("Оглавление")
+        toc.Cells.Clear
+    Else
+        Set toc = Worksheets.Add(Before:=Worksheets(1))
+        toc.Name = "Оглавление"
+    End If
+    r = 1
+    For Each ws In ThisWorkbook.Worksheets
+        If ws.Name &lt;&gt; toc.Name Then
+            toc.Hyperlinks.Add Anchor:=toc.Cells(r, 1), Address:="", _
+                SubAddress:="'" &amp; ws.Name &amp; "'!A1", TextToDisplay:=ws.Name
+            r = r + 1
+        End If
+    Next ws
+End Sub
+
+Sub ProtectStock()
+    ' пользователь не может править лист, а макросы — могут
+    Worksheets("Склад").Protect Password:="sklad", UserInterfaceOnly:=True
+End Sub</pre>
+<h4>Результат</h4>
+<div class="scroll"><table>
+<thead><tr><th>Лист</th><th>Содержимое</th></tr></thead>
+<tr><td>Оглавление</td><td>ссылки: Склад, Бумага, Письменные, Офис</td></tr>
+<tr><td>Склад</td><td>исходная таблица, защищена</td></tr>
+<tr><td>Бумага</td><td>1001 Бумага А4; 1005 Тетрадь 48 л</td></tr>
+<tr><td>Письменные</td><td>1002 Ручка синяя</td></tr>
+<tr><td>Офис</td><td>1003 Степлер; 1004 Скрепки 28 мм</td></tr>
+</table></div>
+<p>Защита с <code>UserInterfaceOnly:=True</code> не сохраняется после закрытия книги, поэтому вызов <code>ProtectStock</code> ставят в <code>Workbook_Open</code>.</p>
+<h3>Вывод</h3>
+<p>Объект <code>Worksheet</code> позволяет создавать, переименовывать, оформлять и защищать листы из кода. Перед созданием листа нужно проверить, нет ли его уже, иначе повторный запуск макроса закончится ошибкой или дублями данных.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Как добавить лист в конец книги?</li><li>Зачем нужна функция <code>SheetExists</code>?</li><li>Чем <code>xlSheetHidden</code> отличается от <code>xlSheetVeryHidden</code>?</li><li>Что даёт параметр <code>UserInterfaceOnly</code> при защите листа?</li></ol>
+</section>
+
+<!-- ============ ТЕМА 24 ============ -->
+<section class="tab" id="t24" data-short="Ячейки" data-title="Программная обработка ячеек и диапазонов средствами VBA" hidden>
+<h2>Программная обработка ячеек и диапазонов средствами VBA</h2>
+<div class="meta"><span class="chip">Работа в программе VBA</span><span class="chip gray">Тема 24</span></div>
+<div class="goal"><b>Цель работы:</b> оформить таблицу склада, найти товар по коду и поднять цены на 5% — обращаясь к ячейкам и диапазонам разными способами.</div>
+<h3>Теория</h3>
+<div class="two">
+<div class="scroll"><table>
+<thead><tr><th>Запись</th><th>Что получаем</th></tr></thead>
+<tr><td><code>Range("B2")</code>, <code>Cells(2, 2)</code></td><td>одна ячейка B2</td></tr>
+<tr><td><code>Range("A1:F6")</code></td><td>прямоугольный диапазон</td></tr>
+<tr><td><code>Range("A1").CurrentRegion</code></td><td>вся таблица вокруг ячейки до пустых строк и столбцов</td></tr>
+<tr><td><code>Cells(Rows.Count, "A").End(xlUp)</code></td><td>последняя заполненная ячейка столбца</td></tr>
+<tr><td><code>rng.Offset(1, 0)</code></td><td>диапазон, сдвинутый на строку вниз</td></tr>
+<tr><td><code>rng.Resize(5, 2)</code></td><td>диапазон другого размера с тем же началом</td></tr>
+<tr><td><code>Columns("A").Find(…)</code></td><td>поиск значения</td></tr>
+</table></div>
+<div class="box">
+<h4>Что можно менять</h4>
+<p><code>Value</code> — значение, <code>Formula</code> — формула, <code>NumberFormat</code> — формат числа, <code>Font</code> и <code>Interior</code> — шрифт и заливка, <code>Borders</code> — границы. Если присвоить свойство диапазону, оно применится ко всем ячейкам сразу, без цикла.</p>
+</div>
+</div>
+<h3>Код</h3>
+<pre class="vba" data-f="modCells">Option Explicit
+
+Sub FormatStock()
+    Dim tbl As Range
+    Set tbl = Worksheets("Склад").Range("A1").CurrentRegion          ' A1:F6
+    With tbl.Rows(1)
+        .Font.Bold = True
+        .Font.Color = vbWhite
+        .Interior.Color = RGB(16, 124, 65)
+    End With
+    tbl.Offset(1, 4).Resize(tbl.Rows.Count - 1, 2).NumberFormat = "#,##0 ""тг"""  ' E2:F6
+    tbl.Borders.LineStyle = xlContinuous
+    tbl.Columns.AutoFit
+End Sub
+
+Sub FindByCode()
+    Dim code As Variant, c As Range
+    code = Application.InputBox("Код товара", "Поиск", Type:=1)
+    If VarType(code) = vbBoolean Then Exit Sub
+    Set c = Worksheets("Склад").Columns("A").Find(What:=code, LookAt:=xlWhole)
+    If c Is Nothing Then
+        MsgBox "Товар " &amp; code &amp; " не найден"
+    Else
+        Application.Goto c.Resize(1, 6)                              ' выделить строку товара
+        MsgBox c.Offset(0, 1).Value &amp; ": " &amp; c.Offset(0, 3).Value &amp; " шт."
+    End If
+End Sub
+
+Sub PriceUp5()
+    Dim rng As Range, v As Variant, i As Long
+    With Worksheets("Склад")
+        Set rng = .Range("D2", .Cells(.Rows.Count, "E").End(xlUp))   ' D2:E6
+    End With
+    v = rng.Value                                ' одно чтение в массив
+    For i = 1 To UBound(v, 1)
+        v(i, 2) = Round(v(i, 2) * 1.05, 0)       ' цена +5%, до целых тенге
+    Next i
+    rng.Value = v                                ' одна запись обратно
+    rng.Offset(0, 2).Resize(, 1).FormulaR1C1 = "=RC[-2]*RC[-1]"   ' F = D * E
+End Sub</pre>
+<h4>Результат после FormatStock и PriceUp5</h4>
+<div class="scroll"><table class="xl">
+<tr><th>Код</th><th>Наименование</th><th>Категория</th><th>Количество</th><th>Цена</th><th>Сумма</th></tr>
+<tr><td class="n">1001</td><td>Бумага А4</td><td>Бумага</td><td class="n">45</td><td class="n">2 625 тг</td><td class="n">118 125 тг</td></tr>
+<tr><td class="n">1002</td><td>Ручка синяя</td><td>Письменные</td><td class="n">8</td><td class="n">158 тг</td><td class="n">1 264 тг</td></tr>
+<tr><td class="n">1003</td><td>Степлер</td><td>Офис</td><td class="n">12</td><td class="n">1 890 тг</td><td class="n">22 680 тг</td></tr>
+<tr><td class="n">1004</td><td>Скрепки 28 мм</td><td>Офис</td><td class="n">6</td><td class="n">315 тг</td><td class="n">1 890 тг</td></tr>
+<tr><td class="n">1005</td><td>Тетрадь 48 л</td><td>Бумага</td><td class="n">30</td><td class="n">420 тг</td><td class="n">12 600 тг</td></tr>
+</table></div>
+<p><code>FindByCode</code> с кодом 1004 выделяет A5:F5 и сообщает «Скрепки 28 мм: 6 шт.». Цена ручки 157,5 округлилась до 158: функция <code>Round</code> в VBA округляет половину к чётному числу.</p>
+<h3>Вывод</h3>
+<p>Один и тот же диапазон можно получить по адресу, по номерам строк и столбцов или от найденной ячейки через <code>Offset</code> и <code>Resize</code>. Свойства, присвоенные всему диапазону, применяются без цикла, а при обработке значений быстрее прочитать диапазон в массив и записать его обратно одним действием.</p>
+<h3>Контрольные вопросы</h3>
+<ol class="q"><li>Чем <code>Range("B2")</code> отличается от <code>Cells(2, 2)</code>?</li><li>Что возвращает <code>CurrentRegion</code>?</li><li>Какой диапазон получится из <code>Range("A1:F6").Offset(1, 4).Resize(5, 2)</code>?</li><li>Почему цены меняются через массив, а не ячейка за ячейкой?</li></ol>
+</section>
+
+<div class="pn"><button type="button" id="pPrev">← Предыдущий лист</button><button type="button" id="pNext">Следующий лист →</button></div>
+</div></main>
+
+<nav class="sheets" aria-label="Листы книги"><div class="arrows"><button type="button" id="prev" aria-label="Предыдущий лист">◀</button><button type="button" id="next" aria-label="Следующий лист">▶</button></div><div id="sheets"></div></nav>
+
+<script>
+{
+const tabs=[...document.querySelectorAll('section.tab')];
+const bar=document.getElementById('sheets');
+const fx=document.getElementById('fx');
+const nb=document.getElementById('namebox');
+bar.innerHTML=tabs.map(t=>`<a href="#${t.id}">${t.dataset.short}</a>`).join('');
+const links=[...bar.querySelectorAll('a')];
+let cur=0;
+const show=(id,top)=>{
+  let i=tabs.findIndex(t=>t.id===id);if(i<0)i=0;cur=i;
+  tabs.forEach((t,k)=>t.hidden=k!==i);
+  links.forEach((a,k)=>{a.classList.toggle('on',k===i);if(k===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  fx.textContent=tabs[i].dataset.title;nb.textContent='Лист'+(i+1);
+  const a=links[i];bar.scrollLeft=a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2;
+  document.getElementById('pPrev').style.visibility=i?'visible':'hidden';
+  document.getElementById('pNext').style.visibility=i<tabs.length-1?'visible':'hidden';
+  if(top)window.scrollTo(0,0);
+};
+const go=d=>{const i=Math.max(0,Math.min(tabs.length-1,cur+d));location.hash=tabs[i].id};
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('pPrev').onclick=()=>go(-1);
+document.getElementById('pNext').onclick=()=>go(1);
+addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+
+const KW=/\b(Option|Explicit|Sub|End|Function|Dim|As|Integer|Long|Double|Single|String|Boolean|Variant|Date|Object|Currency|Byte|If|Then|Else|ElseIf|For|Each|In|To|Step|Next|Do|Loop|While|Until|Wend|Exit|Select|Case|With|Set|Public|Private|Static|Const|Type|Call|ByVal|ByRef|New|Nothing|True|False|And|Or|Not|Mod|ReDim|Preserve|Me|GoTo|On|Error|Resume|Is|IsEmpty|IsNumeric)\b/g;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hl=src=>src.split('\n').map(line=>{let q=false,i=0;for(;i<line.length;i++){const c=line[i];if(c==='"')q=!q;if(c==="'"&&!q)break}
+  const code=line.slice(0,i),com=line.slice(i);
+  return code.split(/("[^"]*")/).map((p,k)=>k%2?'<span class="s">'+esc(p)+'</span>':esc(p).replace(KW,'<span class="k">$1</span>')).join('')+(com?'<span class="c">'+esc(com)+'</span>':'')}).join('\n');
+document.querySelectorAll('pre.vba').forEach(p=>{
+  const raw=p.textContent;p.innerHTML=hl(raw);
+  const box=document.createElement('div');box.className='code';
+  const h=document.createElement('div');h.className='ch';
+  const l=document.createElement('span');l.textContent=p.dataset.f||'VBA';
+  const b=document.createElement('button');b.type='button';b.textContent='Копировать';
+  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(raw);b.textContent='Скопировано'}catch(e){b.textContent='Не удалось'}setTimeout(()=>b.textContent='Копировать',1600)});
+  h.append(l,b);p.before(box);box.append(h,p);
+});
+document.querySelectorAll('table.xl').forEach(t=>{
+  const n=t.rows[0].cells.length;
+  const tr=t.createTHead().insertRow(0);
+  const corner=document.createElement('th');corner.className='rn';tr.append(corner);
+  for(let j=0;j<n;j++){const th=document.createElement('th');th.className='cl';th.textContent=String.fromCharCode(65+j);tr.append(th)}
+  [...t.rows].slice(1).forEach((row,r)=>{const th=document.createElement('th');th.className='rn';th.textContent=r+1;row.prepend(th)});
+});
+const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.deck').forEach(d=>{
+  const tr=d.querySelector('.track'),n=tr.children.length,c=d.querySelector('.cnt');
+  const idx=()=>Math.round(tr.scrollLeft/(tr.clientWidth||1));
+  const upd=()=>{c.textContent=(idx()+1)+' / '+n};
+  const to=i=>{i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:smooth?'smooth':'auto'})};
+  d.querySelector('.pv').addEventListener('click',()=>to(idx()-1));
+  d.querySelector('.nx').addEventListener('click',()=>to(idx()+1));
+  tr.addEventListener('scroll',upd,{passive:true});
+  d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){to(idx()-1);e.preventDefault()}if(e.key==='ArrowRight'){to(idx()+1);e.preventDefault()}});
+});
+show(location.hash.slice(1),false);
+}
+</script>
+</body>
+</html>
